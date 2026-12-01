@@ -1,0 +1,26 @@
+[
+ {
+  "idMessaggio": 1,
+  "testo": "Ciao! La giacca di jeans è ancora disponibile?",
+  "dataOra": "2026-11-23 18:10",
+  "letto": true,
+  "idConversazione": 1,
+  "idMittente": 2
+ },
+ {
+  "idMessaggio": 2,
+  "testo": "Ciao, sì! È in ottime condizioni 😊",
+  "dataOra": "2026-11-23 18:14",
+  "letto": true,
+  "idConversazione": 1,
+  "idMittente": 1
+ },
+ {
+  "idMessaggio": 3,
+  "testo": "Ti ho fatto un'offerta di 20,00 €, va bene?",
+  "dataOra": "2026-11-23 18:20",
+  "letto": false,
+  "idConversazione": 1,
+  "idMittente": 2
+ }
+]

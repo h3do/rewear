@@ -1,0 +1,18 @@
+[
+ {
+  "idOrdine": 1,
+  "dataOra": "2026-11-02 18:32",
+  "totale": 18.39,
+  "costoProtezione": 1.4,
+  "stato": "completato",
+  "idAcquirente": 2
+ },
+ {
+  "idOrdine": 2,
+  "dataOra": "2026-11-05 09:10",
+  "totale": 26.79,
+  "costoProtezione": 1.8,
+  "stato": "completato",
+  "idAcquirente": 3
+ }
+]

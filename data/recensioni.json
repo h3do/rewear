@@ -1,0 +1,16 @@
+[
+ {
+  "idRecensione": 1,
+  "voto": 5,
+  "testo": "Spedizione velocissima, guanti identici alle foto!",
+  "data": "2026-11-06",
+  "idOrdine": 1
+ },
+ {
+  "idRecensione": 2,
+  "voto": 4,
+  "testo": "Tutto ok, pacco un po' rovinato ma articolo perfetto.",
+  "data": "2026-11-09",
+  "idOrdine": 2
+ }
+]

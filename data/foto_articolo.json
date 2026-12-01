@@ -1,0 +1,302 @@
+[
+ {
+  "idArticolo": 1,
+  "numFoto": 1,
+  "url": "img/articoli/a1_1.jpg"
+ },
+ {
+  "idArticolo": 1,
+  "numFoto": 2,
+  "url": "img/articoli/a1_2.jpg"
+ },
+ {
+  "idArticolo": 2,
+  "numFoto": 1,
+  "url": "img/articoli/a2_1.jpg"
+ },
+ {
+  "idArticolo": 2,
+  "numFoto": 2,
+  "url": "img/articoli/a2_2.jpg"
+ },
+ {
+  "idArticolo": 3,
+  "numFoto": 1,
+  "url": "img/articoli/a3_1.jpg"
+ },
+ {
+  "idArticolo": 3,
+  "numFoto": 2,
+  "url": "img/articoli/a3_2.jpg"
+ },
+ {
+  "idArticolo": 4,
+  "numFoto": 1,
+  "url": "img/articoli/a4_1.jpg"
+ },
+ {
+  "idArticolo": 4,
+  "numFoto": 2,
+  "url": "img/articoli/a4_2.jpg"
+ },
+ {
+  "idArticolo": 5,
+  "numFoto": 1,
+  "url": "img/articoli/a5_1.jpg"
+ },
+ {
+  "idArticolo": 5,
+  "numFoto": 2,
+  "url": "img/articoli/a5_2.jpg"
+ },
+ {
+  "idArticolo": 6,
+  "numFoto": 1,
+  "url": "img/articoli/a6_1.jpg"
+ },
+ {
+  "idArticolo": 6,
+  "numFoto": 2,
+  "url": "img/articoli/a6_2.jpg"
+ },
+ {
+  "idArticolo": 7,
+  "numFoto": 1,
+  "url": "img/articoli/a7_1.jpg"
+ },
+ {
+  "idArticolo": 7,
+  "numFoto": 2,
+  "url": "img/articoli/a7_2.jpg"
+ },
+ {
+  "idArticolo": 8,
+  "numFoto": 1,
+  "url": "img/articoli/a8_1.jpg"
+ },
+ {
+  "idArticolo": 8,
+  "numFoto": 2,
+  "url": "img/articoli/a8_2.jpg"
+ },
+ {
+  "idArticolo": 9,
+  "numFoto": 1,
+  "url": "img/articoli/a9_1.jpg"
+ },
+ {
+  "idArticolo": 9,
+  "numFoto": 2,
+  "url": "img/articoli/a9_2.jpg"
+ },
+ {
+  "idArticolo": 10,
+  "numFoto": 1,
+  "url": "img/articoli/a10_1.jpg"
+ },
+ {
+  "idArticolo": 10,
+  "numFoto": 2,
+  "url": "img/articoli/a10_2.jpg"
+ },
+ {
+  "idArticolo": 11,
+  "numFoto": 1,
+  "url": "img/articoli/a11_1.jpg"
+ },
+ {
+  "idArticolo": 11,
+  "numFoto": 2,
+  "url": "img/articoli/a11_2.jpg"
+ },
+ {
+  "idArticolo": 12,
+  "numFoto": 1,
+  "url": "img/articoli/a12_1.jpg"
+ },
+ {
+  "idArticolo": 12,
+  "numFoto": 2,
+  "url": "img/articoli/a12_2.jpg"
+ },
+ {
+  "idArticolo": 13,
+  "numFoto": 1,
+  "url": "img/articoli/a13_1.jpg"
+ },
+ {
+  "idArticolo": 13,
+  "numFoto": 2,
+  "url": "img/articoli/a13_2.jpg"
+ },
+ {
+  "idArticolo": 14,
+  "numFoto": 1,
+  "url": "img/articoli/a14_1.jpg"
+ },
+ {
+  "idArticolo": 14,
+  "numFoto": 2,
+  "url": "img/articoli/a14_2.jpg"
+ },
+ {
+  "idArticolo": 15,
+  "numFoto": 1,
+  "url": "img/articoli/a15_1.jpg"
+ },
+ {
+  "idArticolo": 15,
+  "numFoto": 2,
+  "url": "img/articoli/a15_2.jpg"
+ },
+ {
+  "idArticolo": 16,
+  "numFoto": 1,
+  "url": "img/articoli/a16_1.jpg"
+ },
+ {
+  "idArticolo": 16,
+  "numFoto": 2,
+  "url": "img/articoli/a16_2.jpg"
+ },
+ {
+  "idArticolo": 17,
+  "numFoto": 1,
+  "url": "img/articoli/a17_1.jpg"
+ },
+ {
+  "idArticolo": 17,
+  "numFoto": 2,
+  "url": "img/articoli/a17_2.jpg"
+ },
+ {
+  "idArticolo": 18,
+  "numFoto": 1,
+  "url": "img/articoli/a18_1.jpg"
+ },
+ {
+  "idArticolo": 18,
+  "numFoto": 2,
+  "url": "img/articoli/a18_2.jpg"
+ },
+ {
+  "idArticolo": 19,
+  "numFoto": 1,
+  "url": "img/articoli/a19_1.jpg"
+ },
+ {
+  "idArticolo": 19,
+  "numFoto": 2,
+  "url": "img/articoli/a19_2.jpg"
+ },
+ {
+  "idArticolo": 20,
+  "numFoto": 1,
+  "url": "img/articoli/a20_1.jpg"
+ },
+ {
+  "idArticolo": 20,
+  "numFoto": 2,
+  "url": "img/articoli/a20_2.jpg"
+ },
+ {
+  "idArticolo": 21,
+  "numFoto": 1,
+  "url": "img/articoli/a21_1.jpg"
+ },
+ {
+  "idArticolo": 21,
+  "numFoto": 2,
+  "url": "img/articoli/a21_2.jpg"
+ },
+ {
+  "idArticolo": 22,
+  "numFoto": 1,
+  "url": "img/articoli/a22_1.jpg"
+ },
+ {
+  "idArticolo": 22,
+  "numFoto": 2,
+  "url": "img/articoli/a22_2.jpg"
+ },
+ {
+  "idArticolo": 23,
+  "numFoto": 1,
+  "url": "img/articoli/a23_1.jpg"
+ },
+ {
+  "idArticolo": 23,
+  "numFoto": 2,
+  "url": "img/articoli/a23_2.jpg"
+ },
+ {
+  "idArticolo": 24,
+  "numFoto": 1,
+  "url": "img/articoli/a24_1.jpg"
+ },
+ {
+  "idArticolo": 24,
+  "numFoto": 2,
+  "url": "img/articoli/a24_2.jpg"
+ },
+ {
+  "idArticolo": 25,
+  "numFoto": 1,
+  "url": "img/articoli/a25_1.jpg"
+ },
+ {
+  "idArticolo": 25,
+  "numFoto": 2,
+  "url": "img/articoli/a25_2.jpg"
+ },
+ {
+  "idArticolo": 26,
+  "numFoto": 1,
+  "url": "img/articoli/a26_1.jpg"
+ },
+ {
+  "idArticolo": 26,
+  "numFoto": 2,
+  "url": "img/articoli/a26_2.jpg"
+ },
+ {
+  "idArticolo": 27,
+  "numFoto": 1,
+  "url": "img/articoli/a27_1.jpg"
+ },
+ {
+  "idArticolo": 27,
+  "numFoto": 2,
+  "url": "img/articoli/a27_2.jpg"
+ },
+ {
+  "idArticolo": 28,
+  "numFoto": 1,
+  "url": "img/articoli/a28_1.jpg"
+ },
+ {
+  "idArticolo": 28,
+  "numFoto": 2,
+  "url": "img/articoli/a28_2.jpg"
+ },
+ {
+  "idArticolo": 29,
+  "numFoto": 1,
+  "url": "img/articoli/a29_1.jpg"
+ },
+ {
+  "idArticolo": 29,
+  "numFoto": 2,
+  "url": "img/articoli/a29_2.jpg"
+ },
+ {
+  "idArticolo": 30,
+  "numFoto": 1,
+  "url": "img/articoli/a30_1.jpg"
+ },
+ {
+  "idArticolo": 30,
+  "numFoto": 2,
+  "url": "img/articoli/a30_2.jpg"
+ }
+]

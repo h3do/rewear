@@ -1,0 +1,16 @@
+[
+ {
+  "idPagamento": 1,
+  "metodo": "carta",
+  "importo": 18.39,
+  "dataOra": "2026-11-02 18:32",
+  "idOrdine": 1
+ },
+ {
+  "idPagamento": 2,
+  "metodo": "paypal",
+  "importo": 26.79,
+  "dataOra": "2026-11-05 09:10",
+  "idOrdine": 2
+ }
+]

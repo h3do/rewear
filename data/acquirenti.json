@@ -1,0 +1,14 @@
+[
+ {
+  "idUtente": 1,
+  "indirizzoSpedizione": "Via Torino 14, 20123 Milano"
+ },
+ {
+  "idUtente": 2,
+  "indirizzoSpedizione": "Corso Francia 88, 10143 Torino"
+ },
+ {
+  "idUtente": 3,
+  "indirizzoSpedizione": "Via Zamboni 5, 40126 Bologna"
+ }
+]

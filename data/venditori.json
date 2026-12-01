@@ -1,0 +1,22 @@
+[
+ {
+  "idUtente": 1,
+  "bio": "Svuoto l'armadio: capi tenuti bene, spedisco in 24 ore.",
+  "numeroVendite": 2
+ },
+ {
+  "idUtente": 3,
+  "bio": null,
+  "numeroVendite": 0
+ },
+ {
+  "idUtente": 4,
+  "bio": "Streetwear e accessori.",
+  "numeroVendite": 0
+ },
+ {
+  "idUtente": 5,
+  "bio": "Amo il vintage anni '80 e '90.",
+  "numeroVendite": 0
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "idAcquirente": 2,
+  "idArticolo": 2,
+  "dataAggiunta": "2026-11-22"
+ },
+ {
+  "idAcquirente": 2,
+  "idArticolo": 6,
+  "dataAggiunta": "2026-11-23"
+ },
+ {
+  "idAcquirente": 3,
+  "idArticolo": 1,
+  "dataAggiunta": "2026-11-23"
+ },
+ {
+  "idAcquirente": 1,
+  "idArticolo": 12,
+  "dataAggiunta": "2026-11-21"
+ },
+ {
+  "idAcquirente": 1,
+  "idArticolo": 20,
+  "dataAggiunta": "2026-11-29"
+ },
+ {
+  "idAcquirente": 3,
+  "idArticolo": 19,
+  "dataAggiunta": "2026-11-30"
+ },
+ {
+  "idAcquirente": 2,
+  "idArticolo": 21,
+  "dataAggiunta": "2026-11-30"
+ },
+ {
+  "idAcquirente": 3,
+  "idArticolo": 21,
+  "dataAggiunta": "2026-11-30"
+ },
+ {
+  "idAcquirente": 1,
+  "idArticolo": 29,
+  "dataAggiunta": "2026-11-30"
+ },
+ {
+  "idAcquirente": 3,
+  "idArticolo": 3,
+  "dataAggiunta": "2026-11-24"
+ },
+ {
+  "idAcquirente": 2,
+  "idArticolo": 3,
+  "dataAggiunta": "2026-11-24"
+ },
+ {
+  "idAcquirente": 3,
+  "idArticolo": 25,
+  "dataAggiunta": "2026-11-29"
+ }
+]

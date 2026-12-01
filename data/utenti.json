@@ -1,0 +1,37 @@
+[
+ {
+  "idUtente": 1,
+  "username": "giulia.m",
+  "email": "giulia.m@esempio.it",
+  "citta": "Milano",
+  "dataIscrizione": "2025-03-12"
+ },
+ {
+  "idUtente": 2,
+  "username": "marco_99",
+  "email": "marco99@esempio.it",
+  "citta": "Torino",
+  "dataIscrizione": "2025-09-02"
+ },
+ {
+  "idUtente": 3,
+  "username": "sara.v",
+  "email": "sara.v@esempio.it",
+  "citta": "Bologna",
+  "dataIscrizione": "2024-11-20"
+ },
+ {
+  "idUtente": 4,
+  "username": "luca_b",
+  "email": "luca.b@esempio.it",
+  "citta": "Roma",
+  "dataIscrizione": "2025-01-08"
+ },
+ {
+  "idUtente": 5,
+  "username": "anna.vintage",
+  "email": "anna.vintage@esempio.it",
+  "citta": null,
+  "dataIscrizione": "2024-06-30"
+ }
+]

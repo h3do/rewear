@@ -1,0 +1,18 @@
+[
+ {
+  "idSpedizione": 1,
+  "modalita": "punto di ritiro",
+  "costo": 2.99,
+  "corriere": "InPost",
+  "codiceTracking": "IP4829301IT",
+  "idOrdine": 1
+ },
+ {
+  "idSpedizione": 2,
+  "modalita": "punto di ritiro",
+  "costo": 2.99,
+  "corriere": "InPost",
+  "codiceTracking": "IP4830552IT",
+  "idOrdine": 2
+ }
+]

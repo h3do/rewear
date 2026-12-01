@@ -1,0 +1,22 @@
+[
+ {
+  "idFollower": 2,
+  "idSeguito": 1,
+  "dataInizio": "2026-10-29"
+ },
+ {
+  "idFollower": 3,
+  "idSeguito": 1,
+  "dataInizio": "2026-11-01"
+ },
+ {
+  "idFollower": 1,
+  "idSeguito": 5,
+  "dataInizio": "2026-09-14"
+ },
+ {
+  "idFollower": 4,
+  "idSeguito": 1,
+  "dataInizio": "2026-11-10"
+ }
+]

@@ -1,0 +1,297 @@
+[
+ {
+  "idCategoria": 1,
+  "nome": "Donna",
+  "idPadre": null
+ },
+ {
+  "idCategoria": 2,
+  "nome": "Uomo",
+  "idPadre": null
+ },
+ {
+  "idCategoria": 3,
+  "nome": "Bambini",
+  "idPadre": null
+ },
+ {
+  "idCategoria": 4,
+  "nome": "Casa",
+  "idPadre": null
+ },
+ {
+  "idCategoria": 5,
+  "nome": "Elettronica",
+  "idPadre": null
+ },
+ {
+  "idCategoria": 6,
+  "nome": "Libri e media",
+  "idPadre": null
+ },
+ {
+  "idCategoria": 7,
+  "nome": "Sport",
+  "idPadre": null
+ },
+ {
+  "idCategoria": 11,
+  "nome": "Abbigliamento",
+  "idPadre": 1
+ },
+ {
+  "idCategoria": 12,
+  "nome": "Scarpe",
+  "idPadre": 1
+ },
+ {
+  "idCategoria": 13,
+  "nome": "Borse",
+  "idPadre": 1
+ },
+ {
+  "idCategoria": 14,
+  "nome": "Accessori",
+  "idPadre": 1
+ },
+ {
+  "idCategoria": 21,
+  "nome": "Abbigliamento",
+  "idPadre": 2
+ },
+ {
+  "idCategoria": 22,
+  "nome": "Scarpe",
+  "idPadre": 2
+ },
+ {
+  "idCategoria": 23,
+  "nome": "Accessori",
+  "idPadre": 2
+ },
+ {
+  "idCategoria": 31,
+  "nome": "Giocattoli",
+  "idPadre": 3
+ },
+ {
+  "idCategoria": 32,
+  "nome": "Abbigliamento bambini",
+  "idPadre": 3
+ },
+ {
+  "idCategoria": 41,
+  "nome": "Arredamento e decorazioni",
+  "idPadre": 4
+ },
+ {
+  "idCategoria": 42,
+  "nome": "Cucina",
+  "idPadre": 4
+ },
+ {
+  "idCategoria": 51,
+  "nome": "Videogiochi e console",
+  "idPadre": 5
+ },
+ {
+  "idCategoria": 52,
+  "nome": "Telefoni",
+  "idPadre": 5
+ },
+ {
+  "idCategoria": 53,
+  "nome": "Audio e cuffie",
+  "idPadre": 5
+ },
+ {
+  "idCategoria": 61,
+  "nome": "Libri",
+  "idPadre": 6
+ },
+ {
+  "idCategoria": 62,
+  "nome": "Musica",
+  "idPadre": 6
+ },
+ {
+  "idCategoria": 71,
+  "nome": "Skate e monopattini",
+  "idPadre": 7
+ },
+ {
+  "idCategoria": 72,
+  "nome": "Sport di squadra",
+  "idPadre": 7
+ },
+ {
+  "idCategoria": 111,
+  "nome": "Abiti",
+  "idPadre": 11
+ },
+ {
+  "idCategoria": 112,
+  "nome": "Maglie e top",
+  "idPadre": 11
+ },
+ {
+  "idCategoria": 113,
+  "nome": "Maglioni e pullover",
+  "idPadre": 11
+ },
+ {
+  "idCategoria": 114,
+  "nome": "Jeans",
+  "idPadre": 11
+ },
+ {
+  "idCategoria": 121,
+  "nome": "Décolleté",
+  "idPadre": 12
+ },
+ {
+  "idCategoria": 122,
+  "nome": "Stivali",
+  "idPadre": 12
+ },
+ {
+  "idCategoria": 123,
+  "nome": "Sneakers",
+  "idPadre": 12
+ },
+ {
+  "idCategoria": 131,
+  "nome": "Borse a tracolla",
+  "idPadre": 13
+ },
+ {
+  "idCategoria": 132,
+  "nome": "Zaini",
+  "idPadre": 13
+ },
+ {
+  "idCategoria": 141,
+  "nome": "Sciarpe e guanti",
+  "idPadre": 14
+ },
+ {
+  "idCategoria": 142,
+  "nome": "Occhiali da sole",
+  "idPadre": 14
+ },
+ {
+  "idCategoria": 211,
+  "nome": "Giacche e cappotti",
+  "idPadre": 21
+ },
+ {
+  "idCategoria": 212,
+  "nome": "Jeans",
+  "idPadre": 21
+ },
+ {
+  "idCategoria": 213,
+  "nome": "T-shirt",
+  "idPadre": 21
+ },
+ {
+  "idCategoria": 214,
+  "nome": "Camicie",
+  "idPadre": 21
+ },
+ {
+  "idCategoria": 221,
+  "nome": "Sneakers",
+  "idPadre": 22
+ },
+ {
+  "idCategoria": 222,
+  "nome": "Stivali",
+  "idPadre": 22
+ },
+ {
+  "idCategoria": 231,
+  "nome": "Cappelli",
+  "idPadre": 23
+ },
+ {
+  "idCategoria": 232,
+  "nome": "Occhiali da sole",
+  "idPadre": 23
+ },
+ {
+  "idCategoria": 311,
+  "nome": "Peluche",
+  "idPadre": 31
+ },
+ {
+  "idCategoria": 312,
+  "nome": "Puzzle e giochi da tavolo",
+  "idPadre": 31
+ },
+ {
+  "idCategoria": 321,
+  "nome": "Felpe e maglie",
+  "idPadre": 32
+ },
+ {
+  "idCategoria": 411,
+  "nome": "Piante e vasi",
+  "idPadre": 41
+ },
+ {
+  "idCategoria": 412,
+  "nome": "Lampade",
+  "idPadre": 41
+ },
+ {
+  "idCategoria": 421,
+  "nome": "Tazze e stoviglie",
+  "idPadre": 42
+ },
+ {
+  "idCategoria": 511,
+  "nome": "Console",
+  "idPadre": 51
+ },
+ {
+  "idCategoria": 512,
+  "nome": "Giochi",
+  "idPadre": 51
+ },
+ {
+  "idCategoria": 521,
+  "nome": "Smartphone",
+  "idPadre": 52
+ },
+ {
+  "idCategoria": 531,
+  "nome": "Cuffie",
+  "idPadre": 53
+ },
+ {
+  "idCategoria": 611,
+  "nome": "Narrativa",
+  "idPadre": 61
+ },
+ {
+  "idCategoria": 612,
+  "nome": "Fumetti e manga",
+  "idPadre": 61
+ },
+ {
+  "idCategoria": 621,
+  "nome": "Vinili e CD",
+  "idPadre": 62
+ },
+ {
+  "idCategoria": 711,
+  "nome": "Skateboard",
+  "idPadre": 71
+ },
+ {
+  "idCategoria": 721,
+  "nome": "Palloni",
+  "idPadre": 72
+ }
+]

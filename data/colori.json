@@ -1,0 +1,52 @@
+[
+ {
+  "idColore": 1,
+  "nome": "Nero",
+  "codiceHex": "#222222"
+ },
+ {
+  "idColore": 2,
+  "nome": "Bianco",
+  "codiceHex": "#F5F5F0"
+ },
+ {
+  "idColore": 3,
+  "nome": "Blu",
+  "codiceHex": "#3B5B9A"
+ },
+ {
+  "idColore": 4,
+  "nome": "Rosso",
+  "codiceHex": "#B23A2E"
+ },
+ {
+  "idColore": 5,
+  "nome": "Marrone",
+  "codiceHex": "#8D6E63"
+ },
+ {
+  "idColore": 6,
+  "nome": "Verde",
+  "codiceHex": "#2E7D32"
+ },
+ {
+  "idColore": 7,
+  "nome": "Beige",
+  "codiceHex": "#D9C9A8"
+ },
+ {
+  "idColore": 8,
+  "nome": "Rosa",
+  "codiceHex": "#E8A5B5"
+ },
+ {
+  "idColore": 9,
+  "nome": "Grigio",
+  "codiceHex": "#9E9E9E"
+ },
+ {
+  "idColore": 10,
+  "nome": "Viola",
+  "codiceHex": "#7E57C2"
+ }
+]

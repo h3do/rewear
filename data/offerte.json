@@ -1,0 +1,18 @@
+[
+ {
+  "idOfferta": 1,
+  "importo": 20,
+  "dataOra": "2026-11-23 18:20",
+  "stato": "in attesa",
+  "idAcquirente": 2,
+  "idArticolo": 1
+ },
+ {
+  "idOfferta": 2,
+  "importo": 28,
+  "dataOra": "2026-11-20 10:05",
+  "stato": "rifiutata",
+  "idAcquirente": 3,
+  "idArticolo": 4
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "idTaglia": 1,
+  "etichetta": "XS",
+  "sistema": "IT"
+ },
+ {
+  "idTaglia": 2,
+  "etichetta": "S",
+  "sistema": "IT"
+ },
+ {
+  "idTaglia": 3,
+  "etichetta": "M",
+  "sistema": "IT"
+ },
+ {
+  "idTaglia": 4,
+  "etichetta": "L",
+  "sistema": "IT"
+ },
+ {
+  "idTaglia": 5,
+  "etichetta": "XL",
+  "sistema": "IT"
+ },
+ {
+  "idTaglia": 6,
+  "etichetta": "38",
+  "sistema": "EU"
+ },
+ {
+  "idTaglia": 7,
+  "etichetta": "39",
+  "sistema": "EU"
+ },
+ {
+  "idTaglia": 8,
+  "etichetta": "40",
+  "sistema": "EU"
+ },
+ {
+  "idTaglia": 9,
+  "etichetta": "41",
+  "sistema": "EU"
+ },
+ {
+  "idTaglia": 10,
+  "etichetta": "42",
+  "sistema": "EU"
+ },
+ {
+  "idTaglia": 11,
+  "etichetta": "43",
+  "sistema": "EU"
+ },
+ {
+  "idTaglia": 12,
+  "etichetta": "W30",
+  "sistema": "US"
+ },
+ {
+  "idTaglia": 13,
+  "etichetta": "W32",
+  "sistema": "US"
+ },
+ {
+  "idTaglia": 14,
+  "etichetta": "W34",
+  "sistema": "US"
+ }
+]
