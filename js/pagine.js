@@ -413,6 +413,8 @@ function pOrdine(m) {
   if (me != o.idAcquirente && me != idV) { m.innerHTML = `<div class="wrap">${vuoto('Puoi vedere solo i tuoi ordini (come acquirente o come venditore). Cambia utente in alto.')}</div>`; return; }
   const arts = Q.articoliOrdine(o.idOrdine), pag = Q.pagamentoDi(o.idOrdine), sp = Q.spedizioneDi(o.idOrdine), rec = Q.recensioneDi(o.idOrdine);
   const sonoAcq = me == o.idAcquirente;
+  // prezzo realmente pagato: quello dell'offerta accettata, se c'è, altrimenti il prezzo di listino (come in creaOrdine)
+  const prezzoPagato = a => { const off = Q.offertaAccettata(o.idAcquirente, a.idArticolo); return off ? off.importo : a.prezzo; };
   const ordineStati = ['pagato', 'spedito', 'consegnato', 'completato'];
   const k = ordineStati.indexOf(o.stato);
   const passi = [
@@ -425,7 +427,7 @@ function pOrdine(m) {
   if (o.stato === 'pagato' && !sonoAcq) azione = `<button class="btn pr full" id="avanza">📦 Segna come spedito</button>`;
   else if (o.stato === 'pagato') azione = `<div class="avviso">In attesa che <b>${esc(Q.utente(idV).username)}</b> spedisca il pacco. <span class="small muted">(Demo: passa all'utente venditore in alto per spedirlo.)</span></div>`;
   else if (o.stato === 'spedito' && sonoAcq) azione = `<button class="btn pr full" id="avanza">✅ Ho ricevuto il pacco</button>`;
-  else if (o.stato === 'spedito') azione = `<div class="avviso">Pacco in viaggio. Quando l'acquirente conferma la consegna riceverai ${euro(arts.reduce((s, a) => s + a.prezzo, 0))}.</div>`;
+  else if (o.stato === 'spedito') azione = `<div class="avviso">Pacco in viaggio. Quando l'acquirente conferma la consegna riceverai ${euro(arts.reduce((s, a) => s + prezzoPagato(a), 0))}.</div>`;
   else if (o.stato === 'consegnato' && sonoAcq) azione = `<form id="f-rec" class="box"><h2 style="text-align:center">Com'è andata con ${esc(Q.utente(idV).username)}?</h2>
     <fieldset class="stelle" style="border:0"><legend class="sr">Voto</legend>${[1, 2, 3, 4, 5].map(n => `<label class="${n <= 5 ? 'on' : ''}" title="${n} stelle"><input type="radio" name="voto" value="${n}" ${n === 5 ? 'checked' : ''}>★</label>`).join('')}</fieldset>
     <div class="campo"><label for="rt">Recensione (facoltativa)</label><textarea id="rt" maxlength="500" placeholder="Racconta come è andata"></textarea></div><button class="btn pr full">Invia recensione</button></form>`;
@@ -438,7 +440,7 @@ function pOrdine(m) {
    <div class="box"><h2 style="margin-bottom:14px">Stato della spedizione</h2><div class="linea">
     ${passi.map((p, i) => `<div class="step ${i <= k ? '' : 'no'}"><i>${i <= k ? '✓' : ''}</i><div><b>${p[0]}</b><div class="muted small">${p[1]}</div></div></div>`).join('')}</div>
     ${azione}</div>
-   <div><div class="box riepilogo">${arts.map(a => `<div class="ord" style="border:0;padding:0"><img src="${esc(Q.copertina(a.idArticolo))}" alt=""><div><a href="articolo.html?id=${a.idArticolo}"><b>${esc(a.titolo)}</b></a><div class="muted small">${euro(a.prezzo)} · venditore ${esc(Q.utente(a.idVenditore).username)}</div></div></div>`).join('')}
+   <div><div class="box riepilogo">${arts.map(a => `<div class="ord" style="border:0;padding:0"><img src="${esc(Q.copertina(a.idArticolo))}" alt=""><div><a href="articolo.html?id=${a.idArticolo}"><b>${esc(a.titolo)}</b></a><div class="muted small">${euro(prezzoPagato(a))} · venditore ${esc(Q.utente(a.idVenditore).username)}</div></div></div>`).join('')}
      <div><span>Protezione acquisti</span><span>${euro(o.costoProtezione)}</span></div><div><span>Spedizione (${esc(sp.modalita)})</span><span>${euro(sp.costo)}</span></div>
      <div class="tot"><span>Totale pagato</span><span>${euro(o.totale)}</span></div>
      <p class="muted small" style="margin-top:8px">Acquirente: ${esc(Q.utente(o.idAcquirente).username)} · ${esc((Q.acquirente(o.idAcquirente) || {}).indirizzoSpedizione || '')}</p></div>
