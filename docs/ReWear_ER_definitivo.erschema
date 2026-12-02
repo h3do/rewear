@@ -1,0 +1,2214 @@
+{
+  "version": 1,
+  "kind": "er-studio-schema",
+  "savedAt": "2026-12-02T18:21:33.204Z",
+  "diagram": {
+    "meta": {
+      "name": "ReWear_ER_definitivo",
+      "version": 1
+    },
+    "notes": "ReWear – schema E/R definitivo. Generato da _strumenti/genera_erschema.js a partire da modello.js.",
+    "nodes": [
+      {
+        "height": 64,
+        "id": "UTENTE",
+        "isWeak": false,
+        "label": "UTENTE",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-SEGUE-UTENTE-1",
+            "relationshipId": "SEGUE",
+            "role": "follower"
+          },
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-SEGUE-UTENTE-2",
+            "relationshipId": "SEGUE",
+            "role": "seguito"
+          },
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-PARTECIPA-UTENTE-1",
+            "relationshipId": "PARTECIPA"
+          },
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-INVIA-UTENTE-1",
+            "relationshipId": "INVIA"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 1125,
+        "y": 250,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-UTENTE-1",
+            "attributeIds": [
+              "IdUtente"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdUtente",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdUtente",
+        "type": "attribute",
+        "width": 150,
+        "x": 968,
+        "y": 242
+      },
+      {
+        "height": 28,
+        "id": "Username",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Username",
+        "type": "attribute",
+        "width": 150,
+        "x": 963,
+        "y": 166
+      },
+      {
+        "height": 28,
+        "id": "Email",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Email",
+        "type": "attribute",
+        "width": 150,
+        "x": 1083,
+        "y": 171
+      },
+      {
+        "height": 28,
+        "id": "Citta",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Città",
+        "type": "attribute",
+        "width": 150,
+        "x": 1187,
+        "y": 132,
+        "cardinality": "(0,1)"
+      },
+      {
+        "height": 28,
+        "id": "DataIscrizione",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataIscrizione",
+        "type": "attribute",
+        "width": 150,
+        "x": 1237,
+        "y": 201
+      },
+      {
+        "height": 64,
+        "id": "VENDITORE",
+        "isWeak": false,
+        "label": "VENDITORE",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,N)",
+            "id": "participation-PUBBLICA-VENDITORE-1",
+            "relationshipId": "PUBBLICA"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 900,
+        "y": 640
+      },
+      {
+        "height": 28,
+        "id": "Bio",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Bio",
+        "type": "attribute",
+        "width": 150,
+        "x": 816,
+        "y": 744,
+        "cardinality": "(0,1)"
+      },
+      {
+        "height": 28,
+        "id": "NumeroVendite",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "NumeroVendite",
+        "type": "attribute",
+        "width": 150,
+        "x": 678,
+        "y": 695
+      },
+      {
+        "height": 64,
+        "id": "ACQUIRENTE",
+        "isWeak": false,
+        "label": "ACQUIRENTE",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-PREFERITO-ACQUIRENTE-1",
+            "relationshipId": "PREFERITO"
+          },
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-FA-ACQUIRENTE-1",
+            "relationshipId": "FA"
+          },
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-EFFETTUA-ACQUIRENTE-1",
+            "relationshipId": "EFFETTUA"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 1350,
+        "y": 640
+      },
+      {
+        "height": 28,
+        "id": "IndirizzoSpedizione",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "IndirizzoSpedizione",
+        "type": "attribute",
+        "width": 150,
+        "x": 1456,
+        "y": 587
+      },
+      {
+        "height": 64,
+        "id": "ARTICOLO",
+        "isWeak": false,
+        "label": "ARTICOLO",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-PUBBLICA-ARTICOLO-2",
+            "relationshipId": "PUBBLICA"
+          },
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-PREFERITO-ARTICOLO-2",
+            "relationshipId": "PREFERITO"
+          },
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-RIGUARDA-ARTICOLO-2",
+            "relationshipId": "RIGUARDA"
+          },
+          {
+            "cardinality": "(0,1)",
+            "id": "participation-INCLUDE-ARTICOLO-2",
+            "relationshipId": "INCLUDE"
+          },
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-APPARTIENE-ARTICOLO-1",
+            "relationshipId": "APPARTIENE"
+          },
+          {
+            "cardinality": "(0,1)",
+            "id": "participation-HA_TAGLIA-ARTICOLO-1",
+            "relationshipId": "HA_TAGLIA"
+          },
+          {
+            "cardinality": "(0,1)",
+            "id": "participation-DI_MARCA-ARTICOLO-1",
+            "relationshipId": "DI_MARCA"
+          },
+          {
+            "cardinality": "(1,N)",
+            "id": "participation-HA_COLORE-ARTICOLO-1",
+            "relationshipId": "HA_COLORE"
+          },
+          {
+            "cardinality": "(1,N)",
+            "id": "participation-HA_FOTO-ARTICOLO-1",
+            "relationshipId": "HA_FOTO"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 1125,
+        "y": 1600,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-ARTICOLO-1",
+            "attributeIds": [
+              "IdArticolo"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdArticolo",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdArticolo",
+        "type": "attribute",
+        "width": 150,
+        "x": 1445,
+        "y": 1670
+      },
+      {
+        "height": 28,
+        "id": "Titolo",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Titolo",
+        "type": "attribute",
+        "width": 150,
+        "x": 1436,
+        "y": 1703
+      },
+      {
+        "height": 28,
+        "id": "Descrizione",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Descrizione",
+        "type": "attribute",
+        "width": 150,
+        "x": 1424,
+        "y": 1735,
+        "cardinality": "(0,1)"
+      },
+      {
+        "height": 28,
+        "id": "Prezzo",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Prezzo",
+        "type": "attribute",
+        "width": 150,
+        "x": 1407,
+        "y": 1766
+      },
+      {
+        "height": 28,
+        "id": "Condizioni",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Condizioni",
+        "type": "attribute",
+        "width": 150,
+        "x": 1387,
+        "y": 1794
+      },
+      {
+        "height": 28,
+        "id": "Stato",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Stato",
+        "type": "attribute",
+        "width": 150,
+        "x": 1363,
+        "y": 1821
+      },
+      {
+        "height": 28,
+        "id": "DataPubblicazione",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataPubblicazione",
+        "type": "attribute",
+        "width": 150,
+        "x": 1336,
+        "y": 1844
+      },
+      {
+        "height": 64,
+        "id": "FOTO_ARTICOLO",
+        "isWeak": true,
+        "label": "FOTO_ARTICOLO",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-HA_FOTO-FOTO_ARTICOLO-2",
+            "relationshipId": "HA_FOTO"
+          }
+        ],
+        "type": "entity",
+        "width": 170,
+        "x": 185,
+        "y": 1157,
+        "externalIdentifiers": [
+          {
+            "id": "externalIdentifier-designer-FOTO_ARTICOLO-1",
+            "importedParts": [
+              {
+                "id": "externalIdentifierPart-designer-FOTO_ARTICOLO-1-1",
+                "importedIdentifierId": "internalIdentifier-ers-ARTICOLO-1",
+                "relationshipId": "HA_FOTO",
+                "sourceEntityId": "ARTICOLO"
+              }
+            ],
+            "localAttributeIds": [
+              "NumFoto"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "NumFoto",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "NumFoto",
+        "type": "attribute",
+        "width": 150,
+        "x": 47,
+        "y": 1209
+      },
+      {
+        "height": 28,
+        "id": "Url",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Url",
+        "type": "attribute",
+        "width": 150,
+        "x": -16,
+        "y": 1126
+      },
+      {
+        "height": 64,
+        "id": "CATEGORIA",
+        "isWeak": false,
+        "label": "CATEGORIA",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-SOTTOCATEGORIA-CATEGORIA-1",
+            "relationshipId": "SOTTOCATEGORIA",
+            "role": "padre"
+          },
+          {
+            "cardinality": "(0,1)",
+            "id": "participation-SOTTOCATEGORIA-CATEGORIA-2",
+            "relationshipId": "SOTTOCATEGORIA",
+            "role": "figlia"
+          },
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-APPARTIENE-CATEGORIA-2",
+            "relationshipId": "APPARTIENE"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 200,
+        "y": 1427,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-CATEGORIA-1",
+            "attributeIds": [
+              "IdCategoria"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdCategoria",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdCategoria",
+        "type": "attribute",
+        "width": 150,
+        "x": 141,
+        "y": 1351
+      },
+      {
+        "height": 28,
+        "id": "Nome",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Nome",
+        "type": "attribute",
+        "width": 150,
+        "x": 272,
+        "y": 1311
+      },
+      {
+        "height": 64,
+        "id": "TAGLIA",
+        "isWeak": false,
+        "label": "TAGLIA",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-HA_TAGLIA-TAGLIA-2",
+            "relationshipId": "HA_TAGLIA"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 200,
+        "y": 1697,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-TAGLIA-1",
+            "attributeIds": [
+              "IdTaglia"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdTaglia",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdTaglia",
+        "type": "attribute",
+        "width": 150,
+        "x": 52,
+        "y": 1757
+      },
+      {
+        "height": 28,
+        "id": "Etichetta",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Etichetta",
+        "type": "attribute",
+        "width": 150,
+        "x": -30,
+        "y": 1715
+      },
+      {
+        "height": 28,
+        "id": "Sistema",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Sistema",
+        "type": "attribute",
+        "width": 150,
+        "x": 52,
+        "y": 1673
+      },
+      {
+        "height": 64,
+        "id": "MARCA",
+        "isWeak": false,
+        "label": "MARCA",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-DI_MARCA-MARCA-2",
+            "relationshipId": "DI_MARCA"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 200,
+        "y": 1967,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-MARCA-1",
+            "attributeIds": [
+              "IdMarca"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdMarca",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdMarca",
+        "type": "attribute",
+        "width": 150,
+        "x": 47,
+        "y": 2019
+      },
+      {
+        "height": 28,
+        "id": "Nome_2",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Nome",
+        "type": "attribute",
+        "width": 150,
+        "x": -16,
+        "y": 1936
+      },
+      {
+        "height": 64,
+        "id": "COLORE",
+        "isWeak": false,
+        "label": "COLORE",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(0,N)",
+            "id": "participation-HA_COLORE-COLORE-2",
+            "relationshipId": "HA_COLORE"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 200,
+        "y": 2237,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-COLORE-1",
+            "attributeIds": [
+              "IdColore"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdColore",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdColore",
+        "type": "attribute",
+        "width": 150,
+        "x": 52,
+        "y": 2297
+      },
+      {
+        "height": 28,
+        "id": "Nome_3",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Nome",
+        "type": "attribute",
+        "width": 150,
+        "x": -30,
+        "y": 2255
+      },
+      {
+        "height": 28,
+        "id": "CodiceHex",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "CodiceHex",
+        "type": "attribute",
+        "width": 150,
+        "x": 52,
+        "y": 2213
+      },
+      {
+        "height": 64,
+        "id": "OFFERTA",
+        "isWeak": false,
+        "label": "OFFERTA",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-FA-OFFERTA-2",
+            "relationshipId": "FA"
+          },
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-RIGUARDA-OFFERTA-1",
+            "relationshipId": "RIGUARDA"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 1800,
+        "y": 1110,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-OFFERTA-1",
+            "attributeIds": [
+              "IdOfferta"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdOfferta",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdOfferta",
+        "type": "attribute",
+        "width": 150,
+        "x": 1924,
+        "y": 1071
+      },
+      {
+        "height": 28,
+        "id": "Importo",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Importo",
+        "type": "attribute",
+        "width": 150,
+        "x": 2020,
+        "y": 1132
+      },
+      {
+        "height": 28,
+        "id": "DataOra",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataOra",
+        "type": "attribute",
+        "width": 150,
+        "x": 1919,
+        "y": 1190
+      },
+      {
+        "height": 28,
+        "id": "Stato_2",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Stato",
+        "type": "attribute",
+        "width": 150,
+        "x": 1853,
+        "y": 1266
+      },
+      {
+        "height": 64,
+        "id": "ORDINE",
+        "isWeak": false,
+        "label": "ORDINE",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-EFFETTUA-ORDINE-2",
+            "relationshipId": "EFFETTUA"
+          },
+          {
+            "cardinality": "(1,N)",
+            "id": "participation-INCLUDE-ORDINE-1",
+            "relationshipId": "INCLUDE"
+          },
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-PAGATO_CON-ORDINE-1",
+            "relationshipId": "PAGATO_CON"
+          },
+          {
+            "cardinality": "(0,1)",
+            "id": "participation-SPEDITO_CON-ORDINE-1",
+            "relationshipId": "SPEDITO_CON"
+          },
+          {
+            "cardinality": "(0,1)",
+            "id": "participation-RICEVE-ORDINE-1",
+            "relationshipId": "RICEVE"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 2250,
+        "y": 1600,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-ORDINE-1",
+            "attributeIds": [
+              "IdOrdine"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdOrdine",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdOrdine",
+        "type": "attribute",
+        "width": 150,
+        "x": 2093,
+        "y": 1592
+      },
+      {
+        "height": 28,
+        "id": "DataOra_2",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataOra",
+        "type": "attribute",
+        "width": 150,
+        "x": 2049,
+        "y": 1548
+      },
+      {
+        "height": 28,
+        "id": "Totale",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Totale",
+        "type": "attribute",
+        "width": 150,
+        "x": 2131,
+        "y": 1549
+      },
+      {
+        "height": 28,
+        "id": "CostoProtezione",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "CostoProtezione",
+        "type": "attribute",
+        "width": 150,
+        "x": 2125,
+        "y": 1497
+      },
+      {
+        "height": 28,
+        "id": "Stato_3",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Stato",
+        "type": "attribute",
+        "width": 150,
+        "x": 2196,
+        "y": 1523
+      },
+      {
+        "height": 64,
+        "id": "PAGAMENTO",
+        "isWeak": false,
+        "label": "PAGAMENTO",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-PAGATO_CON-PAGAMENTO-2",
+            "relationshipId": "PAGATO_CON"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 3150,
+        "y": 1600,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-PAGAMENTO-1",
+            "attributeIds": [
+              "IdPagamento"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdPagamento",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdPagamento",
+        "type": "attribute",
+        "width": 150,
+        "x": 3224,
+        "y": 1532
+      },
+      {
+        "height": 28,
+        "id": "Metodo",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Metodo",
+        "type": "attribute",
+        "width": 150,
+        "x": 3356,
+        "y": 1569
+      },
+      {
+        "height": 28,
+        "id": "Importo_2",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Importo",
+        "type": "attribute",
+        "width": 150,
+        "x": 3293,
+        "y": 1652
+      },
+      {
+        "height": 28,
+        "id": "DataOra_3",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataOra",
+        "type": "attribute",
+        "width": 150,
+        "x": 3258,
+        "y": 1741
+      },
+      {
+        "height": 64,
+        "id": "SPEDIZIONE",
+        "isWeak": false,
+        "label": "SPEDIZIONE",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-SPEDITO_CON-SPEDIZIONE-2",
+            "relationshipId": "SPEDITO_CON"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 2250,
+        "y": 2400,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-SPEDIZIONE-1",
+            "attributeIds": [
+              "IdSpedizione"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdSpedizione",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdSpedizione",
+        "type": "attribute",
+        "width": 150,
+        "x": 2381,
+        "y": 2468
+      },
+      {
+        "height": 28,
+        "id": "Modalita",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Modalità",
+        "type": "attribute",
+        "width": 150,
+        "x": 2358,
+        "y": 2541
+      },
+      {
+        "height": 28,
+        "id": "Costo",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Costo",
+        "type": "attribute",
+        "width": 150,
+        "x": 2245,
+        "y": 2518
+      },
+      {
+        "height": 28,
+        "id": "Corriere",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Corriere",
+        "type": "attribute",
+        "width": 150,
+        "x": 2133,
+        "y": 2541
+      },
+      {
+        "height": 28,
+        "id": "CodiceTracking",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "CodiceTracking",
+        "type": "attribute",
+        "width": 150,
+        "x": 2109,
+        "y": 2468
+      },
+      {
+        "height": 64,
+        "id": "RECENSIONE",
+        "isWeak": false,
+        "label": "RECENSIONE",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-RICEVE-RECENSIONE-2",
+            "relationshipId": "RICEVE"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 3150,
+        "y": 2400,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-RECENSIONE-1",
+            "attributeIds": [
+              "IdRecensione"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdRecensione",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdRecensione",
+        "type": "attribute",
+        "width": 150,
+        "x": 3303,
+        "y": 2418
+      },
+      {
+        "height": 28,
+        "id": "Voto",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Voto",
+        "type": "attribute",
+        "width": 150,
+        "x": 3325,
+        "y": 2503
+      },
+      {
+        "height": 28,
+        "id": "Testo",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Testo",
+        "type": "attribute",
+        "width": 150,
+        "x": 3190,
+        "y": 2514,
+        "cardinality": "(0,1)"
+      },
+      {
+        "height": 28,
+        "id": "Data",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Data",
+        "type": "attribute",
+        "width": 150,
+        "x": 3068,
+        "y": 2552
+      },
+      {
+        "height": 64,
+        "id": "CONVERSAZIONE",
+        "isWeak": false,
+        "label": "CONVERSAZIONE",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(2,2)",
+            "id": "participation-PARTECIPA-CONVERSAZIONE-2",
+            "relationshipId": "PARTECIPA"
+          },
+          {
+            "cardinality": "(1,N)",
+            "id": "participation-CONTIENE-CONVERSAZIONE-1",
+            "relationshipId": "CONTIENE"
+          }
+        ],
+        "type": "entity",
+        "width": 170,
+        "x": 200,
+        "y": 250,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-CONVERSAZIONE-1",
+            "attributeIds": [
+              "IdConversazione"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdConversazione",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdConversazione",
+        "type": "attribute",
+        "width": 150,
+        "x": 120,
+        "y": 186
+      },
+      {
+        "height": 28,
+        "id": "DataCreazione",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataCreazione",
+        "type": "attribute",
+        "width": 150,
+        "x": 339,
+        "y": 151
+      },
+      {
+        "height": 64,
+        "id": "MESSAGGIO",
+        "isWeak": false,
+        "label": "MESSAGGIO",
+        "relationshipParticipations": [
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-CONTIENE-MESSAGGIO-2",
+            "relationshipId": "CONTIENE"
+          },
+          {
+            "cardinality": "(1,1)",
+            "id": "participation-INVIA-MESSAGGIO-2",
+            "relationshipId": "INVIA"
+          }
+        ],
+        "type": "entity",
+        "width": 140,
+        "x": 215,
+        "y": 870,
+        "internalIdentifiers": [
+          {
+            "id": "internalIdentifier-ers-MESSAGGIO-1",
+            "attributeIds": [
+              "IdMessaggio"
+            ]
+          }
+        ]
+      },
+      {
+        "height": 28,
+        "id": "IdMessaggio",
+        "isCompositeInternal": false,
+        "isIdentifier": true,
+        "isMultivalued": false,
+        "label": "IdMessaggio",
+        "type": "attribute",
+        "width": 150,
+        "x": 74,
+        "y": 938
+      },
+      {
+        "height": 28,
+        "id": "Testo_2",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Testo",
+        "type": "attribute",
+        "width": 150,
+        "x": -13,
+        "y": 909
+      },
+      {
+        "height": 28,
+        "id": "DataOra_4",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataOra",
+        "type": "attribute",
+        "width": 150,
+        "x": 57,
+        "y": 865
+      },
+      {
+        "height": 28,
+        "id": "Letto",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Letto",
+        "type": "attribute",
+        "width": 150,
+        "x": 26,
+        "y": 806
+      },
+      {
+        "height": 78,
+        "id": "SEGUE",
+        "label": "SEGUE",
+        "type": "relationship",
+        "width": 130,
+        "x": 1600,
+        "y": 243
+      },
+      {
+        "height": 28,
+        "id": "DataInizio",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataInizio",
+        "type": "attribute",
+        "width": 150,
+        "x": 1726,
+        "y": 218
+      },
+      {
+        "height": 78,
+        "id": "PUBBLICA",
+        "label": "PUBBLICA",
+        "type": "relationship",
+        "width": 130,
+        "x": 905,
+        "y": 1000
+      },
+      {
+        "height": 78,
+        "id": "PREFERITO",
+        "label": "PREFERITO",
+        "type": "relationship",
+        "width": 140,
+        "x": 1350,
+        "y": 1000
+      },
+      {
+        "height": 28,
+        "id": "DataAggiunta",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "DataAggiunta",
+        "type": "attribute",
+        "width": 150,
+        "x": 1503,
+        "y": 1025
+      },
+      {
+        "height": 78,
+        "id": "FA",
+        "label": "FA",
+        "type": "relationship",
+        "width": 130,
+        "x": 1580,
+        "y": 853
+      },
+      {
+        "height": 78,
+        "id": "RIGUARDA",
+        "label": "RIGUARDA",
+        "type": "relationship",
+        "width": 130,
+        "x": 1520,
+        "y": 1353
+      },
+      {
+        "height": 78,
+        "id": "EFFETTUA",
+        "label": "EFFETTUA",
+        "type": "relationship",
+        "width": 130,
+        "x": 2245,
+        "y": 1100
+      },
+      {
+        "height": 78,
+        "id": "INCLUDE",
+        "label": "INCLUDE",
+        "type": "relationship",
+        "width": 130,
+        "x": 1700,
+        "y": 1593
+      },
+      {
+        "height": 78,
+        "id": "PAGATO_CON",
+        "label": "PAGATO_CON",
+        "type": "relationship",
+        "width": 150,
+        "x": 2690,
+        "y": 1593
+      },
+      {
+        "height": 78,
+        "id": "SPEDITO_CON",
+        "label": "SPEDITO_CON",
+        "type": "relationship",
+        "width": 160,
+        "x": 2245,
+        "y": 2000
+      },
+      {
+        "height": 78,
+        "id": "RICEVE",
+        "label": "RICEVE",
+        "type": "relationship",
+        "width": 130,
+        "x": 2700,
+        "y": 2000
+      },
+      {
+        "height": 78,
+        "id": "SOTTOCATEGORIA",
+        "label": "SOTTOCATEGORIA",
+        "type": "relationship",
+        "width": 180,
+        "x": -300,
+        "y": 1420
+      },
+      {
+        "height": 78,
+        "id": "APPARTIENE",
+        "label": "APPARTIENE",
+        "type": "relationship",
+        "width": 150,
+        "x": 640,
+        "y": 1420
+      },
+      {
+        "height": 78,
+        "id": "HA_TAGLIA",
+        "label": "HA_TAGLIA",
+        "type": "relationship",
+        "width": 140,
+        "x": 650,
+        "y": 1690
+      },
+      {
+        "height": 78,
+        "id": "DI_MARCA",
+        "label": "DI_MARCA",
+        "type": "relationship",
+        "width": 140,
+        "x": 650,
+        "y": 1960
+      },
+      {
+        "height": 78,
+        "id": "HA_COLORE",
+        "label": "HA_COLORE",
+        "type": "relationship",
+        "width": 140,
+        "x": 650,
+        "y": 2230
+      },
+      {
+        "height": 78,
+        "id": "HA_FOTO",
+        "label": "HA_FOTO",
+        "type": "relationship",
+        "width": 130,
+        "x": 650,
+        "y": 1150
+      },
+      {
+        "height": 78,
+        "id": "PARTECIPA",
+        "label": "PARTECIPA",
+        "type": "relationship",
+        "width": 140,
+        "x": 650,
+        "y": 243
+      },
+      {
+        "height": 78,
+        "id": "CONTIENE",
+        "label": "CONTIENE",
+        "type": "relationship",
+        "width": 130,
+        "x": 215,
+        "y": 560
+      },
+      {
+        "height": 78,
+        "id": "INVIA",
+        "label": "INVIA",
+        "type": "relationship",
+        "width": 130,
+        "x": 650,
+        "y": 553
+      }
+    ],
+    "edges": [
+      {
+        "id": "attribute-UTENTE.IdUtente-UTENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdUtente",
+        "targetId": "UTENTE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-UTENTE.Username-UTENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Username",
+        "targetId": "UTENTE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-UTENTE.Email-UTENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Email",
+        "targetId": "UTENTE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-UTENTE.Citta-UTENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Citta",
+        "targetId": "UTENTE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-UTENTE.DataIscrizione-UTENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataIscrizione",
+        "targetId": "UTENTE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-VENDITORE.Bio-VENDITORE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Bio",
+        "targetId": "VENDITORE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-VENDITORE.NumeroVendite-VENDITORE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "NumeroVendite",
+        "targetId": "VENDITORE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ACQUIRENTE.IndirizzoSpedizione-ACQUIRENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IndirizzoSpedizione",
+        "targetId": "ACQUIRENTE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ARTICOLO.IdArticolo-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdArticolo",
+        "targetId": "ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ARTICOLO.Titolo-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Titolo",
+        "targetId": "ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ARTICOLO.Descrizione-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Descrizione",
+        "targetId": "ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ARTICOLO.Prezzo-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Prezzo",
+        "targetId": "ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ARTICOLO.Condizioni-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Condizioni",
+        "targetId": "ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ARTICOLO.Stato-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Stato",
+        "targetId": "ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ARTICOLO.DataPubblicazione-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataPubblicazione",
+        "targetId": "ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-FOTO_ARTICOLO.NumFoto-FOTO_ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "NumFoto",
+        "targetId": "FOTO_ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-FOTO_ARTICOLO.Url-FOTO_ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Url",
+        "targetId": "FOTO_ARTICOLO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-CATEGORIA.IdCategoria-CATEGORIA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdCategoria",
+        "targetId": "CATEGORIA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-CATEGORIA.Nome-CATEGORIA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Nome",
+        "targetId": "CATEGORIA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-TAGLIA.IdTaglia-TAGLIA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdTaglia",
+        "targetId": "TAGLIA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-TAGLIA.Etichetta-TAGLIA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Etichetta",
+        "targetId": "TAGLIA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-TAGLIA.Sistema-TAGLIA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Sistema",
+        "targetId": "TAGLIA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-MARCA.IdMarca-MARCA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdMarca",
+        "targetId": "MARCA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-MARCA.Nome-MARCA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Nome_2",
+        "targetId": "MARCA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-COLORE.IdColore-COLORE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdColore",
+        "targetId": "COLORE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-COLORE.Nome-COLORE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Nome_3",
+        "targetId": "COLORE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-COLORE.CodiceHex-COLORE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "CodiceHex",
+        "targetId": "COLORE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-OFFERTA.IdOfferta-OFFERTA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdOfferta",
+        "targetId": "OFFERTA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-OFFERTA.Importo-OFFERTA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Importo",
+        "targetId": "OFFERTA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-OFFERTA.DataOra-OFFERTA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataOra",
+        "targetId": "OFFERTA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-OFFERTA.Stato-OFFERTA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Stato_2",
+        "targetId": "OFFERTA",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ORDINE.IdOrdine-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdOrdine",
+        "targetId": "ORDINE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ORDINE.DataOra-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataOra_2",
+        "targetId": "ORDINE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ORDINE.Totale-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Totale",
+        "targetId": "ORDINE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ORDINE.CostoProtezione-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "CostoProtezione",
+        "targetId": "ORDINE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ORDINE.Stato-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Stato_3",
+        "targetId": "ORDINE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-PAGAMENTO.IdPagamento-PAGAMENTO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdPagamento",
+        "targetId": "PAGAMENTO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-PAGAMENTO.Metodo-PAGAMENTO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Metodo",
+        "targetId": "PAGAMENTO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-PAGAMENTO.Importo-PAGAMENTO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Importo_2",
+        "targetId": "PAGAMENTO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-PAGAMENTO.DataOra-PAGAMENTO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataOra_3",
+        "targetId": "PAGAMENTO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-SPEDIZIONE.IdSpedizione-SPEDIZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdSpedizione",
+        "targetId": "SPEDIZIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-SPEDIZIONE.Modalita-SPEDIZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Modalita",
+        "targetId": "SPEDIZIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-SPEDIZIONE.Costo-SPEDIZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Costo",
+        "targetId": "SPEDIZIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-SPEDIZIONE.Corriere-SPEDIZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Corriere",
+        "targetId": "SPEDIZIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-SPEDIZIONE.CodiceTracking-SPEDIZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "CodiceTracking",
+        "targetId": "SPEDIZIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-RECENSIONE.IdRecensione-RECENSIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdRecensione",
+        "targetId": "RECENSIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-RECENSIONE.Voto-RECENSIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Voto",
+        "targetId": "RECENSIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-RECENSIONE.Testo-RECENSIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Testo",
+        "targetId": "RECENSIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-RECENSIONE.Data-RECENSIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Data",
+        "targetId": "RECENSIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-CONVERSAZIONE.IdConversazione-CONVERSAZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdConversazione",
+        "targetId": "CONVERSAZIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-CONVERSAZIONE.DataCreazione-CONVERSAZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataCreazione",
+        "targetId": "CONVERSAZIONE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-MESSAGGIO.IdMessaggio-MESSAGGIO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "IdMessaggio",
+        "targetId": "MESSAGGIO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-MESSAGGIO.Testo-MESSAGGIO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Testo_2",
+        "targetId": "MESSAGGIO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-MESSAGGIO.DataOra-MESSAGGIO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataOra_4",
+        "targetId": "MESSAGGIO",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-MESSAGGIO.Letto-MESSAGGIO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Letto",
+        "targetId": "MESSAGGIO",
+        "type": "attribute"
+      },
+      {
+        "id": "connector-SEGUE-UTENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-SEGUE-UTENTE-1",
+        "sourceId": "SEGUE",
+        "targetId": "UTENTE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-SEGUE-UTENTE-2",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-SEGUE-UTENTE-2",
+        "sourceId": "SEGUE",
+        "targetId": "UTENTE",
+        "type": "connector"
+      },
+      {
+        "id": "attribute-SEGUE.DataInizio-SEGUE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataInizio",
+        "targetId": "SEGUE",
+        "type": "attribute"
+      },
+      {
+        "id": "connector-PUBBLICA-VENDITORE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-PUBBLICA-VENDITORE-1",
+        "sourceId": "PUBBLICA",
+        "targetId": "VENDITORE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-PUBBLICA-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-PUBBLICA-ARTICOLO-2",
+        "sourceId": "PUBBLICA",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-PREFERITO-ACQUIRENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-PREFERITO-ACQUIRENTE-1",
+        "sourceId": "PREFERITO",
+        "targetId": "ACQUIRENTE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-PREFERITO-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-PREFERITO-ARTICOLO-2",
+        "sourceId": "PREFERITO",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "attribute-PREFERITO.DataAggiunta-PREFERITO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "DataAggiunta",
+        "targetId": "PREFERITO",
+        "type": "attribute"
+      },
+      {
+        "id": "connector-FA-ACQUIRENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-FA-ACQUIRENTE-1",
+        "sourceId": "FA",
+        "targetId": "ACQUIRENTE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-FA-OFFERTA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-FA-OFFERTA-2",
+        "sourceId": "FA",
+        "targetId": "OFFERTA",
+        "type": "connector"
+      },
+      {
+        "id": "connector-RIGUARDA-OFFERTA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-RIGUARDA-OFFERTA-1",
+        "sourceId": "RIGUARDA",
+        "targetId": "OFFERTA",
+        "type": "connector"
+      },
+      {
+        "id": "connector-RIGUARDA-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-RIGUARDA-ARTICOLO-2",
+        "sourceId": "RIGUARDA",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-EFFETTUA-ACQUIRENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-EFFETTUA-ACQUIRENTE-1",
+        "sourceId": "EFFETTUA",
+        "targetId": "ACQUIRENTE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-EFFETTUA-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-EFFETTUA-ORDINE-2",
+        "sourceId": "EFFETTUA",
+        "targetId": "ORDINE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-INCLUDE-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-INCLUDE-ORDINE-1",
+        "sourceId": "INCLUDE",
+        "targetId": "ORDINE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-INCLUDE-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-INCLUDE-ARTICOLO-2",
+        "sourceId": "INCLUDE",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-PAGATO_CON-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-PAGATO_CON-ORDINE-1",
+        "sourceId": "PAGATO_CON",
+        "targetId": "ORDINE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-PAGATO_CON-PAGAMENTO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-PAGATO_CON-PAGAMENTO-2",
+        "sourceId": "PAGATO_CON",
+        "targetId": "PAGAMENTO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-SPEDITO_CON-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-SPEDITO_CON-ORDINE-1",
+        "sourceId": "SPEDITO_CON",
+        "targetId": "ORDINE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-SPEDITO_CON-SPEDIZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-SPEDITO_CON-SPEDIZIONE-2",
+        "sourceId": "SPEDITO_CON",
+        "targetId": "SPEDIZIONE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-RICEVE-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-RICEVE-ORDINE-1",
+        "sourceId": "RICEVE",
+        "targetId": "ORDINE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-RICEVE-RECENSIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-RICEVE-RECENSIONE-2",
+        "sourceId": "RICEVE",
+        "targetId": "RECENSIONE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-SOTTOCATEGORIA-CATEGORIA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-SOTTOCATEGORIA-CATEGORIA-1",
+        "sourceId": "SOTTOCATEGORIA",
+        "targetId": "CATEGORIA",
+        "type": "connector"
+      },
+      {
+        "id": "connector-SOTTOCATEGORIA-CATEGORIA-2",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-SOTTOCATEGORIA-CATEGORIA-2",
+        "sourceId": "SOTTOCATEGORIA",
+        "targetId": "CATEGORIA",
+        "type": "connector"
+      },
+      {
+        "id": "connector-APPARTIENE-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-APPARTIENE-ARTICOLO-1",
+        "sourceId": "APPARTIENE",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-APPARTIENE-CATEGORIA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-APPARTIENE-CATEGORIA-2",
+        "sourceId": "APPARTIENE",
+        "targetId": "CATEGORIA",
+        "type": "connector"
+      },
+      {
+        "id": "connector-HA_TAGLIA-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-HA_TAGLIA-ARTICOLO-1",
+        "sourceId": "HA_TAGLIA",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-HA_TAGLIA-TAGLIA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-HA_TAGLIA-TAGLIA-2",
+        "sourceId": "HA_TAGLIA",
+        "targetId": "TAGLIA",
+        "type": "connector"
+      },
+      {
+        "id": "connector-DI_MARCA-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-DI_MARCA-ARTICOLO-1",
+        "sourceId": "DI_MARCA",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-DI_MARCA-MARCA-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-DI_MARCA-MARCA-2",
+        "sourceId": "DI_MARCA",
+        "targetId": "MARCA",
+        "type": "connector"
+      },
+      {
+        "id": "connector-HA_COLORE-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-HA_COLORE-ARTICOLO-1",
+        "sourceId": "HA_COLORE",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-HA_COLORE-COLORE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-HA_COLORE-COLORE-2",
+        "sourceId": "HA_COLORE",
+        "targetId": "COLORE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-HA_FOTO-ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-HA_FOTO-ARTICOLO-1",
+        "sourceId": "HA_FOTO",
+        "targetId": "ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-HA_FOTO-FOTO_ARTICOLO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-HA_FOTO-FOTO_ARTICOLO-2",
+        "sourceId": "HA_FOTO",
+        "targetId": "FOTO_ARTICOLO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-PARTECIPA-UTENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-PARTECIPA-UTENTE-1",
+        "sourceId": "PARTECIPA",
+        "targetId": "UTENTE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-PARTECIPA-CONVERSAZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-PARTECIPA-CONVERSAZIONE-2",
+        "sourceId": "PARTECIPA",
+        "targetId": "CONVERSAZIONE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-CONTIENE-CONVERSAZIONE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-CONTIENE-CONVERSAZIONE-1",
+        "sourceId": "CONTIENE",
+        "targetId": "CONVERSAZIONE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-CONTIENE-MESSAGGIO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-CONTIENE-MESSAGGIO-2",
+        "sourceId": "CONTIENE",
+        "targetId": "MESSAGGIO",
+        "type": "connector"
+      },
+      {
+        "id": "connector-INVIA-UTENTE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-INVIA-UTENTE-1",
+        "sourceId": "INVIA",
+        "targetId": "UTENTE",
+        "type": "connector"
+      },
+      {
+        "id": "connector-INVIA-MESSAGGIO-1",
+        "label": "",
+        "lineStyle": "solid",
+        "participationId": "participation-INVIA-MESSAGGIO-2",
+        "sourceId": "INVIA",
+        "targetId": "MESSAGGIO",
+        "type": "connector"
+      },
+      {
+        "generalizationGroupId": "UTENTE_RUOLO",
+        "id": "inheritance-VENDITORE-UTENTE-1",
+        "isaCompleteness": "total",
+        "isaDisjointness": "overlap",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "VENDITORE",
+        "targetId": "UTENTE",
+        "type": "inheritance"
+      },
+      {
+        "generalizationGroupId": "UTENTE_RUOLO",
+        "id": "inheritance-ACQUIRENTE-UTENTE-1",
+        "isaCompleteness": "total",
+        "isaDisjointness": "overlap",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "ACQUIRENTE",
+        "targetId": "UTENTE",
+        "type": "inheritance"
+      }
+    ],
+    "generalizationGroups": [
+      {
+        "id": "UTENTE_RUOLO",
+        "isaCompleteness": "total",
+        "isaDisjointness": "overlap",
+        "label": "UTENTE_RUOLO",
+        "subtypeIds": [
+          "VENDITORE",
+          "ACQUIRENTE"
+        ],
+        "supertypeId": "UTENTE"
+      }
+    ]
+  }
+}

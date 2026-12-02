@@ -1,0 +1,193 @@
+/* ReWear – schema E/R definitivo (generato da _strumenti/genera_ers.js) */
+
+/* Entities */
+entity UTENTE {
+    IdUtente,
+    Username,
+    Email,
+    Citta (zero..one),
+    DataIscrizione,
+    identifier(IdUtente)
+}
+entity VENDITORE {
+    Bio (zero..one),
+    NumeroVendite
+}
+entity ACQUIRENTE {
+    IndirizzoSpedizione
+}
+entity ARTICOLO {
+    IdArticolo,
+    Titolo,
+    Descrizione (zero..one),
+    Prezzo,
+    Condizioni,
+    Stato,
+    DataPubblicazione,
+    identifier(IdArticolo)
+}
+entity FOTO_ARTICOLO {
+    NumFoto,
+    Url,
+    identifier(NumFoto, HA_FOTO)
+}
+entity CATEGORIA {
+    IdCategoria,
+    Nome,
+    identifier(IdCategoria)
+}
+entity TAGLIA {
+    IdTaglia,
+    Etichetta,
+    Sistema,
+    identifier(IdTaglia)
+}
+entity MARCA {
+    IdMarca,
+    Nome,
+    identifier(IdMarca)
+}
+entity COLORE {
+    IdColore,
+    Nome,
+    CodiceHex,
+    identifier(IdColore)
+}
+entity OFFERTA {
+    IdOfferta,
+    Importo,
+    DataOra,
+    Stato,
+    identifier(IdOfferta)
+}
+entity ORDINE {
+    IdOrdine,
+    DataOra,
+    Totale,
+    CostoProtezione,
+    Stato,
+    identifier(IdOrdine)
+}
+entity PAGAMENTO {
+    IdPagamento,
+    Metodo,
+    Importo,
+    DataOra,
+    identifier(IdPagamento)
+}
+entity SPEDIZIONE {
+    IdSpedizione,
+    Modalita,
+    Costo,
+    Corriere,
+    CodiceTracking,
+    identifier(IdSpedizione)
+}
+entity RECENSIONE {
+    IdRecensione,
+    Voto,
+    Testo (zero..one),
+    Data,
+    identifier(IdRecensione)
+}
+entity CONVERSAZIONE {
+    IdConversazione,
+    DataCreazione,
+    identifier(IdConversazione)
+}
+entity MESSAGGIO {
+    IdMessaggio,
+    Testo,
+    DataOra,
+    Letto,
+    identifier(IdMessaggio)
+}
+
+/* Relationships */
+relationship SEGUE (
+    UTENTE: zero..many role follower,
+    UTENTE: zero..many role seguito
+) {
+    DataInizio
+}
+relationship PUBBLICA (
+    VENDITORE: one..many,
+    ARTICOLO: one..one
+)
+relationship PREFERITO (
+    ACQUIRENTE: zero..many,
+    ARTICOLO: zero..many
+) {
+    DataAggiunta
+}
+relationship FA (
+    ACQUIRENTE: zero..many,
+    OFFERTA: one..one
+)
+relationship RIGUARDA (
+    OFFERTA: one..one,
+    ARTICOLO: zero..many
+)
+relationship EFFETTUA (
+    ACQUIRENTE: zero..many,
+    ORDINE: one..one
+)
+relationship INCLUDE (
+    ORDINE: one..many,
+    ARTICOLO: zero..one
+)
+relationship PAGATO_CON (
+    ORDINE: one..one,
+    PAGAMENTO: one..one
+)
+relationship SPEDITO_CON (
+    ORDINE: zero..one,
+    SPEDIZIONE: one..one
+)
+relationship RICEVE (
+    ORDINE: zero..one,
+    RECENSIONE: one..one
+)
+relationship SOTTOCATEGORIA (
+    CATEGORIA: zero..many role padre,
+    CATEGORIA: zero..one role figlia
+)
+relationship APPARTIENE (
+    ARTICOLO: one..one,
+    CATEGORIA: zero..many
+)
+relationship HA_TAGLIA (
+    ARTICOLO: zero..one,
+    TAGLIA: zero..many
+)
+relationship DI_MARCA (
+    ARTICOLO: zero..one,
+    MARCA: zero..many
+)
+relationship HA_COLORE (
+    ARTICOLO: one..many,
+    COLORE: zero..many
+)
+relationship HA_FOTO (
+    ARTICOLO: one..many,
+    FOTO_ARTICOLO: one..one
+)
+relationship PARTECIPA (
+    UTENTE: zero..many,
+    CONVERSAZIONE: 2..2
+)
+relationship CONTIENE (
+    CONVERSAZIONE: one..many,
+    MESSAGGIO: one..one
+)
+relationship INVIA (
+    UTENTE: zero..many,
+    MESSAGGIO: one..one
+)
+
+/* Generalizations */
+/* (t, o) = totale e sovrapposta: ogni utente è almeno venditore o acquirente, e può essere entrambi */
+generalization UTENTE_RUOLO (t, o) UTENTE {
+    VENDITORE,
+    ACQUIRENTE
+}

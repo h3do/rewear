@@ -27,7 +27,9 @@ Percorso consigliato: *marco_99* fa un'offerta sulla giacca di jeans → *giulia
 > Dati, utenti e pagamenti sono inventati: non inserire dati reali. Non servono password.
 
 ## Il database
-Diagramma E/R definitivo (modificabile: [`docs/ReWear_ER_definitivo.drawio`](docs/ReWear_ER_definitivo.drawio), si apre con [diagrams.net](https://app.diagrams.net)):
+Diagramma E/R definitivo. File modificabili:
+- [`docs/ReWear_ER_definitivo.erschema`](docs/ReWear_ER_definitivo.erschema) per [buildER](https://signortynam.github.io/buildER/) (File › Importa schema .erschema); [`docs/ReWear_ER_definitivo.ers`](docs/ReWear_ER_definitivo.ers) è lo stesso schema scritto come codice ERS;
+- [`docs/ReWear_ER_definitivo.drawio`](docs/ReWear_ER_definitivo.drawio) per [diagrams.net](https://app.diagrams.net).
 
 ![Diagramma E/R](docs/ReWear_ER_definitivo.png)
 
