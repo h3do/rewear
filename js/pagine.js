@@ -14,21 +14,43 @@ function pHome(m) {
   db.articoli.forEach(a => { perCat[a.idCategoria] = (perCat[a.idCategoria] || 0) + punti(a); if (a.idMarca) perMarca[a.idMarca] = (perMarca[a.idMarca] || 0) + punti(a); });
   const top = (o, n) => Object.entries(o).sort((x, y) => y[1] - x[1]).slice(0, n).map(([id]) => Number(id));
   const chiuso = memoria.get('rewear_avviso_sped');
+  const vendi = me ? 'vendi.html' : linkAccedi('vendi.html');
+  const ICONA_REPARTO = { 'Donna': 'borsa', 'Uomo': 'maglia', 'Bambini': 'gioco', 'Casa': 'divano', 'Elettronica': 'cuffie', 'Libri e media': 'libro', 'Sport': 'palla' };
+  const recs = db.recensioni || [], mediaVoti = recs.length ? recs.reduce((s, r) => s + Number(r.voto), 0) / recs.length : 0;
+  const vetrina = disp[0];
   m.innerHTML = `
-  <section class="hero" aria-label="Benvenuto su ReWear"><div class="foto" aria-hidden="true"></div><div class="wrap"><div class="card">
-    <h1>Hai vestiti che non metti più? Dagli una seconda vita.</h1>
-    <a class="btn pr" href="${me ? 'vendi.html' : linkAccedi('vendi.html')}">Vendi subito</a>
-    <a class="link" href="aiuto.html#come-funziona">Scopri come funziona</a></div></div></section>
+  <section class="hero" aria-label="Benvenuto su ReWear"><div class="wrap">
+    <div>
+      <span class="occhiello"><b>Nuovo</b>${ic('foglia')}La moda che gira, non si butta</span>
+      <h1>Dai una <em>seconda vita</em> ai tuoi vestiti.</h1>
+      <p class="sotto">Vendi quello che non metti più e trova pezzi unici a prezzi giusti. Pubblicare è gratis, il pagamento è protetto.</p>
+      <div class="cta"><a class="btn pr" href="${vendi}">${ic('piu')}Vendi un articolo</a><a class="btn se" href="catalogo.html">Esplora il catalogo</a></div>
+      <div class="fiducia"><div><b>${disp.length}</b>articoli disponibili</div><div><b>${db.venditori.length}</b>venditori</div>${mediaVoti ? `<div><b>${mediaVoti.toFixed(1).replace('.', ',')} ★</b>voto medio</div>` : ''}</div>
+    </div>
+    <div class="visual" aria-hidden="true"><div class="foto"></div>
+      ${vetrina ? `<a class="fluttua f1" href="articolo.html?id=${vetrina.idArticolo}" tabindex="-1"><img src="${esc(Q.copertina(vetrina.idArticolo))}" alt=""><span><span class="ok">● Appena pubblicato</span><b>${esc(vetrina.titolo)}</b>${euro(vetrina.prezzo)}</span></a>` : ''}
+      <div class="fluttua f2"><span class="tondo">${ic('scudo')}</span><span><b>Pagamento protetto</b>Soldi al venditore dopo la consegna</span></div>
+    </div></div></section>
   <div class="wrap">
-    ${chiuso ? '' : `<div class="avviso-barra" id="av-sped"><span>Spese di spedizione calcolate al pagamento</span><button aria-label="Chiudi l'avviso">${ic('chiudi')}</button></div>`}
-    <section class="sez"><div class="tt"><h2>Articoli consigliati</h2><a href="catalogo.html">Vedi tutti</a></div>
+    ${chiuso ? '' : `<div class="avviso-barra" id="av-sped"><span>${ic('pacco')}Spedizione da ${euro(COSTO_SPEDIZIONE['punto di ritiro'])} con punto di ritiro o a domicilio: la scegli al pagamento.</span><button aria-label="Chiudi l'avviso">${ic('chiudi')}</button></div>`}
+    <section class="sez"><div class="tt"><div><h2>Esplora per reparto</h2></div></div>
+      <nav class="reparti" aria-label="Reparti">${Q.radici().map(c => `<a href="catalogo.html?cat=${c.idCategoria}"><span>${ic(ICONA_REPARTO[c.nome] || 'tutti')}</span>${esc(c.nome)}</a>`).join('')}</nav></section>
+    <section class="sez"><div class="tt"><div><h2>Appena arrivati</h2><p>Gli ultimi articoli pubblicati dalla community.</p></div><a href="catalogo.html">Vedi tutti ${ic('freccia')}</a></div>
       <div class="griglia">${disp.slice(0, 10).map(scheda).join('')}</div></section>
+    <section class="sez" aria-labelledby="t-passi"><div class="tt"><div><h2 id="t-passi">Come funziona</h2><p>Vendere e comprare usato, in tre passi.</p></div><a href="aiuto.html#come-funziona">Scopri di più ${ic('freccia')}</a></div>
+      <div class="passi">
+        <div><span>${ic('foto')}</span><h3>Fotografa e pubblica</h3><p>Bastano un paio di foto, la taglia e il prezzo. Pubblicare è gratis.</p></div>
+        <div><span>${ic('chat')}</span><h3>Ricevi offerte</h3><p>Chatta con chi è interessato e accetta l'offerta giusta per te.</p></div>
+        <div><span>${ic('euro')}</span><h3>Spedisci e incassa</h3><p>Il pacco è tracciato e ricevi i soldi quando arriva a destinazione.</p></div>
+      </div></section>
     <section class="popolari">
-      <div class="box"><h2>Categorie più popolari</h2><div class="chips">${top(perCat, 10).map(id => { const c = Q.categoria(id); return `<a href="catalogo.html?cat=${id}">${esc(Q.percorso(id)[0].nome)}<b>|</b>${esc(c.nome)}</a>`; }).join('')}</div></div>
-      <div class="box"><h2>Brand più venduti</h2><div class="chips">${top(perMarca, 10).map(id => `<a href="catalogo.html?marca=${id}">${esc(Q.marca(id).nome)}</a>`).join('')}</div></div>
+      <div class="box"><h2>Categorie più popolari</h2><div class="chips">${top(perCat, 10).map(id => { const c = Q.categoria(id); return `<a href="catalogo.html?cat=${id}">${esc(Q.percorso(id)[0].nome)}<b>·</b>${esc(c.nome)}</a>`; }).join('')}</div></div>
+      <div class="box"><h2>Brand più cercati</h2><div class="chips">${top(perMarca, 10).map(id => `<a href="catalogo.html?marca=${id}">${esc(Q.marca(id).nome)}</a>`).join('')}</div></div>
     </section>
-    <section class="sez"><div class="tt"><h2>Altri articoli</h2><a href="catalogo.html?ord=amati">I più amati</a></div>
+    <section class="sez"><div class="tt"><div><h2>Altri articoli</h2><p>Scelti tra quelli con più cuori.</p></div><a href="catalogo.html?ord=amati">I più amati ${ic('freccia')}</a></div>
       <div class="griglia">${disp.slice(10, 20).map(scheda).join('')}</div></section>
+    <section class="banda"><div><h2>Hai un armadio pieno?</h2><p>Ogni capo che passa a una nuova persona è un capo in meno da produrre e da buttare. Inizia oggi: ci vogliono due minuti.</p></div>
+      <div class="cta"><a class="btn co" href="${vendi}">Inizia a vendere</a><a class="btn se" href="aiuto.html#sostenibilita">Perché l'usato</a></div></section>
   </div>`;
   const av = $('#av-sped');
   if (av) $('button', av).addEventListener('click', () => { memoria.set('rewear_avviso_sped', '1'); av.remove(); });
@@ -174,7 +196,7 @@ function pArticolo(m) {
     ${mio ? '' : `<button class="pref ${pref ? 'on' : ''}" data-pref="${a.idArticolo}" aria-pressed="${!!pref}" id="pref-txt"></button>`}<button class="pref" id="condividi" style="color:var(--testo)">Condividi l'annuncio</button>
     <div class="vend">${avatar(v)}<div style="flex:1"><a href="profilo.html?id=${v.idUtente}"><b>${esc(v.username)}</b></a><div class="muted small">${media ? `<span class="voto">${stelle(media)}</span> ${media.toFixed(1).replace('.', ',')} (${nRec})` : 'Nessuna recensione'} · ${esc(v.citta || 'città non indicata')}</div></div>
      ${mio ? '' : `<button class="btn se pi" id="segui">${Q.segue(me, v.idUtente) ? 'Segui già ✓' : 'Segui'}</button>`}</div>
-    <div class="garanzie"><div><b>🛡️ Pagamento protetto</b>Il venditore riceve i soldi dopo la consegna</div><div><b>📦 Spedizione tracciata</b>Segui il pacco in ogni momento</div></div>
+    <div class="garanzie"><div>${ic('scudo')}<b>Pagamento protetto</b>Il venditore riceve i soldi dopo la consegna</div><div>${ic('pacco')}<b>Spedizione tracciata</b>Segui il pacco in ogni momento</div></div>
    </div></div>
   <div class="colonne"><div class="box"><h2 style="margin-bottom:8px">Descrizione</h2><p>${esc(a.descrizione || 'Il venditore non ha aggiunto una descrizione.')}</p></div>
    <div><h2 style="margin-bottom:12px">Altri articoli di ${esc(v.username)}</h2><div class="griglia" id="altri"></div></div></div>
@@ -342,12 +364,14 @@ function pPagamento(m) {
   const ind = (Q.acquirente(me) || {}).indirizzoSpedizione || '';
   m.innerHTML = `<div class="wrap"><div class="briciole"><a href="articolo.html?id=${a.idArticolo}">‹ Torna all'articolo</a></div>
   <h1 style="margin-top:12px">Pagamento</h1>
-  <form class="colonne" id="f">
+  <form class="colonne" id="f" novalidate>
    <div>
     <div class="ord"><img src="${esc(Q.copertina(a.idArticolo))}" alt=""><div><b>${esc(a.titolo)}</b><div class="muted small">venduto da ${esc(Q.utente(a.idVenditore).username)}${acc ? ' · prezzo dell\'offerta accettata' : ''}</div></div></div>
     <div class="box" style="margin-bottom:14px"><h2 style="margin-bottom:10px">Spedizione</h2>
      ${Object.entries(COSTO_SPEDIZIONE).map(([k, c], i) => `<label class="opz"><span><input type="radio" name="mod" value="${k}" ${i ? '' : 'checked'}>${k === 'domicilio' ? 'A domicilio (BRT)' : 'Punto di ritiro (InPost)'}</span><b>${euro(c)}</b></label>`).join('')}
-     <div class="campo" style="margin-top:12px"><label for="ind">Indirizzo di spedizione *</label><input id="ind" required minlength="8" value="${esc(ind)}" placeholder="Via, numero, CAP, città"></div></div>
+     <div class="campo" style="margin-top:14px"><label for="ind">Indirizzo di spedizione *</label>
+      ${ind ? `<div class="ind-salvato" id="ind-box">${ic('casa')}<div><b>Indirizzo salvato</b><div class="muted small">${esc(ind)}</div></div><button type="button" class="btn se pi" id="ind-cambia">Cambia</button></div>` : ''}
+      <input id="ind" required minlength="8" value="${esc(ind)}" placeholder="Via, numero, CAP, città" autocomplete="street-address" ${ind ? 'hidden' : ''}></div></div>
     <div class="box"><h2 style="margin-bottom:10px">Metodo di pagamento</h2>
      <label class="opz"><span><input type="radio" name="met" value="carta" checked>💳 Carta (simulata)</span></label>
      <label class="opz"><span><input type="radio" name="met" value="paypal">🅿️ PayPal (simulato)</span></label>
@@ -362,10 +386,13 @@ function pPagamento(m) {
   </form></div>`;
   const aggiorna = () => { const s = COSTO_SPEDIZIONE[$('[name=mod]:checked').value], t = arrot(prezzo + prot + s); $('#r-sped').textContent = euro(s); $('#r-tot').textContent = euro(t); $('#paga').textContent = 'Paga ' + euro(t); };
   $('#f').addEventListener('change', aggiorna); aggiorna();
+  /* indirizzo salvato: si mostra come scheda; «Cambia» apre il campo con il testo già selezionato, così si riscrive da capo */
+  const cambia = $('#ind-cambia');
+  if (cambia) cambia.addEventListener('click', () => { $('#ind-box').remove(); const i = $('#ind'); i.hidden = false; i.focus(); i.select(); });
   $('#f').addEventListener('submit', e => {
     e.preventDefault();
     const ind = $('#ind').value.trim();
-    if (ind.length < 8) { $('#ind').setAttribute('aria-invalid', 'true'); toast('Inserisci un indirizzo valido'); $('#ind').focus(); return; }
+    if (ind.length < 8) { const i = $('#ind'); if ($('#ind-box')) { $('#ind-box').remove(); i.hidden = false; } i.setAttribute('aria-invalid', 'true'); toast('Inserisci un indirizzo valido'); i.focus(); return; }
     const idO = OP.creaOrdine(me, a.idArticolo, $('[name=mod]:checked').value, $('[name=met]:checked').value, ind);
     location.href = 'ordine.html?id=' + idO + '&nuovo=1';
   });
@@ -388,14 +415,18 @@ function pMessaggi(m) {
   </div></div>`;
   if (!aperta) return;
   const altro = aperta.altro;
-  const voci = [...Q.messaggiDi(aperta.c).map(x => ({ t: x.dataOra, h: `<div class="msg ${x.idMittente == me ? 'out' : 'in'}">${esc(x.testo)}<small>${dataIt(x.dataOra)}${x.idMittente == me ? (x.letto ? ' · ✓✓ letto' : ' · ✓ inviato') : ''}</small></div>` })),
+  /* ordine nella chat: i messaggi in ordine di invio; ogni offerta subito dopo il primo messaggio
+     dello stesso momento o successivo (le date hanno precisione al minuto, quindi l'ora da sola non basta) */
+  const msgs = Q.messaggiDi(aperta.c);
+  const posOfferta = t => { const i = msgs.findIndex(x => x.dataOra >= t); return i < 0 ? msgs.length * 2 : i * 2 + 1; };
+  const voci = [...msgs.map((x, i) => ({ k: i * 2, h: `<div class="msg ${x.idMittente == me ? 'out' : 'in'}">${esc(x.testo)}<small>${dataIt(x.dataOra)}${x.idMittente == me ? (x.letto ? ' · ✓✓ letto' : ' · ✓ inviato') : ''}</small></div>` })),
     ...Q.offerteTra(me, altro.idUtente).map(o => {
       const a = Q.articolo(o.idArticolo), sonoVend = a.idVenditore == me;
-      return { t: o.dataOra, h: `<div class="off"><div class="small muted">💶 Offerta di ${esc(Q.utente(o.idAcquirente).username)} per <a href="articolo.html?id=${a.idArticolo}"><b>${esc(a.titolo)}</b></a></div>
+      return { k: posOfferta(o.dataOra) + o.idOfferta / 1e6, h: `<div class="off"><div class="small muted">💶 Offerta di ${esc(Q.utente(o.idAcquirente).username)} per <a href="articolo.html?id=${a.idArticolo}"><b>${esc(a.titolo)}</b></a></div>
         <div class="imp">${euro(o.importo)} <s>${euro(a.prezzo)}</s> <span class="stato ${o.stato === 'in attesa' ? 'attesa' : o.stato}">${o.stato}</span></div>
         ${sonoVend && o.stato === 'in attesa' && a.stato === 'disponibile' ? `<div class="az"><button class="btn pr pi" data-risp="${o.idOfferta}" data-ok="1">Accetta</button><button class="btn se pi" data-risp="${o.idOfferta}" data-ok="0">Rifiuta</button></div>` : ''}
         ${!sonoVend && o.stato === 'accettata' && a.stato === 'riservato' ? `<div class="az"><a class="btn pr pi" href="pagamento.html?id=${a.idArticolo}">Completa l'acquisto</a></div>` : ''}</div>` };
-    })].sort((x, y) => x.t.localeCompare(y.t));
+    })].sort((x, y) => x.k - y.k);
   $('.chat').innerHTML = `<div class="hd"><a href="messaggi.html" class="btn-filtri" aria-label="Torna alle conversazioni" style="font-size:20px">‹</a>${avatar(altro)}<a href="profilo.html?id=${altro.idUtente}"><b>${esc(altro.username)}</b></a></div>
     <div class="msgs" id="msgs">${voci.map(v => v.h).join('')}</div>
     <form class="invia" id="invia"><label class="sr" for="testo">Messaggio</label><input id="testo" placeholder="Scrivi un messaggio…" autocomplete="off" maxlength="500"><button class="btn pr" aria-label="Invia">➤</button></form>`;

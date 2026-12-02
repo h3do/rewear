@@ -40,6 +40,11 @@ const P = {
   palla: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
   esci: '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
   pacco: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  freccia: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  foto: '<rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-9 9"/>',
+  euro: '<path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10h9M4 14h9"/>',
+  foglia: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14z"/><path d="M5 19l7-7"/>',
+  stella: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
 };
 const ic = (n, cls = 'ic') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.tutti}</svg>`;
 const ICONA_GRUPPO = { 'Abbigliamento': 'maglia', 'Scarpe': 'scarpa', 'Borse': 'borsa', 'Accessori': 'orologio', 'Giocattoli': 'gioco', 'Abbigliamento bambini': 'maglia',
@@ -51,7 +56,7 @@ function avatar(u, cls = '') {
   const [b, f] = COLORI_AV[(u.idUtente - 1) % COLORI_AV.length].split(',');
   return `<span class="av ${cls}" style="background:${b};color:${f}" aria-hidden="true">${esc(u.username.slice(0, 2))}</span>`;
 }
-const LOGO = (h = '') => `<a class="logo" href="index.html" aria-label="ReWear, vai alla home"><img src="img/brand/rewear-logo.webp" alt="ReWear – Compra, vendi, ricicla la moda" ${h}></a>`;
+const LOGO = () => `<a class="logo" href="index.html" aria-label="ReWear, vai alla home"><img src="img/brand/rewear-logo.webp" alt="ReWear – Compra, vendi, ricicla la moda" width="2000" height="667"></a>`;
 
 function intestazione(pagina) {
   const id = idUtenteCorrente(), me = id && Q.utente(id);
@@ -94,12 +99,13 @@ function intestazione(pagina) {
   document.body.insertAdjacentHTML('beforeend', `
   <footer class="piede"><div class="wrap">
     <div class="col">
+      <div class="marchio">${LOGO()}<p>Il mercatino online dove i vestiti e gli oggetti che non usi più trovano una nuova casa.</p></div>
       <div><h3>ReWear</h3><a href="aiuto.html#chi-siamo">Chi siamo</a><a href="aiuto.html#sostenibilita">La sostenibilità</a><a href="aiuto.html#progetto">Il progetto scolastico</a></div>
       <div><h3>Scopri</h3><a href="aiuto.html#come-funziona">Come funziona</a><a href="aiuto.html#protezione">Protezione acquisti</a><a href="catalogo.html">Catalogo</a></div>
       <div><h3>Assistenza</h3><a href="aiuto.html#vendere">Vendere</a><a href="aiuto.html#acquistare">Acquistare</a><a href="aiuto.html#sicurezza">Sicurezza e affidabilità</a></div>
     </div>
-    <div class="fondo">${LOGO('style="height:40px"')}<button class="installa link" hidden>${ic('telefono')} Installa l'app</button><a href="aiuto.html#installa">App per telefono</a><a href="aiuto.html#privacy">Privacy</a><a href="aiuto.html#termini">Termini e condizioni</a><a href="profilo.html#demo">Azzera la demo</a>
-      <span class="small" style="margin-left:auto">Progetto di Informatica · classe 5G · dati e pagamenti simulati</span></div>
+    <div class="fondo"><button class="installa link" hidden>${ic('telefono')} Installa l'app</button><a href="aiuto.html#installa">App per telefono</a><a href="aiuto.html#privacy">Privacy</a><a href="aiuto.html#termini">Termini e condizioni</a><a href="profilo.html#demo">Azzera la demo</a>
+      <span class="small" style="margin-left:auto">© 2026 ReWear · Progetto di Informatica, classe 5G · dati e pagamenti simulati</span></div>
   </div></footer>
   <nav class="tabbar" aria-label="Navigazione principale">
     <a href="index.html" class="${pagina === 'home' ? 'on' : ''}">${ic('casa')}Home</a>
