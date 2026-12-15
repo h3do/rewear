@@ -10,8 +10,7 @@
   "idVenditore": 1,
   "idCategoria": 211,
   "idTaglia": 3,
-  "idMarca": 1,
-  "idOrdine": null
+  "idMarca": 1
  },
  {
   "idArticolo": 2,
@@ -24,8 +23,7 @@
   "idVenditore": 3,
   "idCategoria": 221,
   "idTaglia": 10,
-  "idMarca": 2,
-  "idOrdine": null
+  "idMarca": 2
  },
  {
   "idArticolo": 3,
@@ -38,8 +36,7 @@
   "idVenditore": 1,
   "idCategoria": 111,
   "idTaglia": 2,
-  "idMarca": 3,
-  "idOrdine": null
+  "idMarca": 3
  },
  {
   "idArticolo": 4,
@@ -52,8 +49,7 @@
   "idVenditore": 1,
   "idCategoria": 131,
   "idTaglia": null,
-  "idMarca": 4,
-  "idOrdine": null
+  "idMarca": 4
  },
  {
   "idArticolo": 5,
@@ -66,8 +62,7 @@
   "idVenditore": 3,
   "idCategoria": 212,
   "idTaglia": 13,
-  "idMarca": 1,
-  "idOrdine": null
+  "idMarca": 1
  },
  {
   "idArticolo": 6,
@@ -80,8 +75,7 @@
   "idVenditore": 4,
   "idCategoria": 122,
   "idTaglia": 7,
-  "idMarca": 5,
-  "idOrdine": null
+  "idMarca": 5
  },
  {
   "idArticolo": 7,
@@ -94,8 +88,7 @@
   "idVenditore": 1,
   "idCategoria": 141,
   "idTaglia": null,
-  "idMarca": 6,
-  "idOrdine": null
+  "idMarca": 6
  },
  {
   "idArticolo": 8,
@@ -108,8 +101,7 @@
   "idVenditore": 3,
   "idCategoria": 232,
   "idTaglia": null,
-  "idMarca": 7,
-  "idOrdine": null
+  "idMarca": 7
  },
  {
   "idArticolo": 9,
@@ -117,13 +109,12 @@
   "descrizione": "T-shirt in cotone pesante, vestibilità regolare.",
   "prezzo": 10,
   "condizioni": "ottime",
-  "stato": "disponibile",
+  "stato": "venduto",
   "dataPubblicazione": "2026-11-21",
   "idVenditore": 4,
   "idCategoria": 213,
   "idTaglia": 4,
-  "idMarca": 8,
-  "idOrdine": null
+  "idMarca": 8
  },
  {
   "idArticolo": 10,
@@ -136,8 +127,7 @@
   "idVenditore": 4,
   "idCategoria": 231,
   "idTaglia": null,
-  "idMarca": 9,
-  "idOrdine": null
+  "idMarca": 9
  },
  {
   "idArticolo": 11,
@@ -150,8 +140,7 @@
   "idVenditore": 5,
   "idCategoria": 112,
   "idTaglia": 3,
-  "idMarca": 12,
-  "idOrdine": null
+  "idMarca": 12
  },
  {
   "idArticolo": 12,
@@ -164,8 +153,7 @@
   "idVenditore": 5,
   "idCategoria": 211,
   "idTaglia": 4,
-  "idMarca": 10,
-  "idOrdine": null
+  "idMarca": 10
  },
  {
   "idArticolo": 13,
@@ -178,8 +166,7 @@
   "idVenditore": 5,
   "idCategoria": 121,
   "idTaglia": 6,
-  "idMarca": 3,
-  "idOrdine": null
+  "idMarca": 3
  },
  {
   "idArticolo": 14,
@@ -192,8 +179,7 @@
   "idVenditore": 4,
   "idCategoria": 132,
   "idTaglia": null,
-  "idMarca": 13,
-  "idOrdine": null
+  "idMarca": 13
  },
  {
   "idArticolo": 15,
@@ -206,8 +192,7 @@
   "idVenditore": 3,
   "idCategoria": 214,
   "idTaglia": 3,
-  "idMarca": 11,
-  "idOrdine": null
+  "idMarca": 11
  },
  {
   "idArticolo": 16,
@@ -220,8 +205,7 @@
   "idVenditore": 5,
   "idCategoria": 311,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": null
+  "idMarca": null
  },
  {
   "idArticolo": 17,
@@ -234,8 +218,7 @@
   "idVenditore": 1,
   "idCategoria": 141,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": 1
+  "idMarca": null
  },
  {
   "idArticolo": 18,
@@ -248,8 +231,7 @@
   "idVenditore": 1,
   "idCategoria": 112,
   "idTaglia": 3,
-  "idMarca": 12,
-  "idOrdine": 2
+  "idMarca": 12
  },
  {
   "idArticolo": 19,
@@ -262,8 +244,7 @@
   "idVenditore": 4,
   "idCategoria": 511,
   "idTaglia": null,
-  "idMarca": 15,
-  "idOrdine": null
+  "idMarca": 15
  },
  {
   "idArticolo": 20,
@@ -276,8 +257,7 @@
   "idVenditore": 3,
   "idCategoria": 521,
   "idTaglia": null,
-  "idMarca": 16,
-  "idOrdine": null
+  "idMarca": 16
  },
  {
   "idArticolo": 21,
@@ -290,8 +270,7 @@
   "idVenditore": 1,
   "idCategoria": 531,
   "idTaglia": null,
-  "idMarca": 17,
-  "idOrdine": null
+  "idMarca": 17
  },
  {
   "idArticolo": 22,
@@ -304,8 +283,7 @@
   "idVenditore": 5,
   "idCategoria": 611,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": null
+  "idMarca": null
  },
  {
   "idArticolo": 23,
@@ -318,8 +296,7 @@
   "idVenditore": 4,
   "idCategoria": 612,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": null
+  "idMarca": null
  },
  {
   "idArticolo": 24,
@@ -332,8 +309,7 @@
   "idVenditore": 5,
   "idCategoria": 621,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": null
+  "idMarca": null
  },
  {
   "idArticolo": 25,
@@ -346,8 +322,7 @@
   "idVenditore": 3,
   "idCategoria": 411,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": null
+  "idMarca": null
  },
  {
   "idArticolo": 26,
@@ -360,8 +335,7 @@
   "idVenditore": 1,
   "idCategoria": 412,
   "idTaglia": null,
-  "idMarca": 18,
-  "idOrdine": null
+  "idMarca": 18
  },
  {
   "idArticolo": 27,
@@ -374,8 +348,7 @@
   "idVenditore": 5,
   "idCategoria": 421,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": null
+  "idMarca": null
  },
  {
   "idArticolo": 28,
@@ -388,8 +361,7 @@
   "idVenditore": 4,
   "idCategoria": 721,
   "idTaglia": null,
-  "idMarca": 19,
-  "idOrdine": null
+  "idMarca": 19
  },
  {
   "idArticolo": 29,
@@ -402,8 +374,7 @@
   "idVenditore": 4,
   "idCategoria": 711,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": null
+  "idMarca": null
  },
  {
   "idArticolo": 30,
@@ -416,7 +387,6 @@
   "idVenditore": 5,
   "idCategoria": 312,
   "idTaglia": null,
-  "idMarca": null,
-  "idOrdine": null
+  "idMarca": null
  }
 ]

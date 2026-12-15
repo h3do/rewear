@@ -437,9 +437,9 @@ dialog::backdrop{background:rgba(15,18,38,.5);backdrop-filter:blur(2px)}
   .filtri{display:none;position:fixed;inset:0;z-index:100;width:auto;max-height:none;top:0;border-radius:0;border:0;padding:18px 20px 90px}
   .filtri.aperto{display:block}
   .filtri #chiudi-filtri{position:sticky;bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-  .det-art,.colonne{grid-template-columns:1fr}
+  .det-art,.colonne{grid-template-columns:minmax(0,1fr)}
   .pann{position:static;padding:22px 20px}
-  .gal{grid-template-columns:1fr}.mini{flex-direction:row;order:2;overflow-x:auto}.mini button{width:64px;flex:none}
+  .gal{grid-template-columns:minmax(0,1fr)}.mini{flex-direction:row;order:2;overflow-x:auto}.mini button{width:64px;flex:none}
   .chat-lay{grid-template-columns:1fr}
   .chat-lay.aperta .conv-list{display:none}
   .chat-lay:not(.aperta) .chat{display:none}

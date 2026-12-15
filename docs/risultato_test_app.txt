@@ -1,0 +1,46 @@
+ReWear – test automatici dell'app (15/12/2026 13:34, Node v26.14.0)
+
+=== node _strumenti/verifica_dati.js (controlli sui dati iniziali) ===
+Tutti i 860 controlli superati: PK, FK, UNIQUE, CHECK, cardinalità minime, importi, stati, offerte e chat.
+
+=== node _strumenti/test_logica_app.js (regole dell'app) ===
+OK     dati iniziali caricati (20 tabelle)
+OK     ogni ordine ha un solo articolo e ogni articolo al massimo un ordine (INCLUDE 1:1)
+OK     ordine 3: prezzo di vendita = offerta accettata (8 €), non il listino (10 €)
+OK     totale = prezzo + protezione + spedizione per tutti gli ordini
+OK     attributi derivati: giulia.m 2 vendite, media 4,5
+OK     offerta sul proprio articolo → «Non puoi fare offerte sui tuoi articoli»
+OK     offerta uguale al prezzo → «L'offerta deve essere minore del prezzo»
+OK     offerta di 0 € → «L'offerta deve essere minore del prezzo»
+OK     due offerte valide salvate "in attesa"
+OK     l'offerta apre (o riusa) una sola conversazione tra i due utenti
+OK     offerta accettata → articolo "riservato"
+OK     le altre offerte in attesa sullo stesso articolo diventano "rifiutate"
+OK     non si può accettare un'offerta già rifiutata
+OK     nuova offerta su un articolo riservato → «Articolo non disponibile»
+OK     acquisto del proprio articolo → «Non puoi comprare i tuoi articoli»
+OK     acquisto di un articolo riservato a un altro → «Articolo non acquistabile»
+OK     ordine creato con PrezzoVendita = offerta accettata
+OK     protezione = 0,70 € + 5%
+OK     totale = prezzo + protezione + 4,49 € (domicilio)
+OK     un pagamento e una spedizione per l'ordine (1:1)
+OK     articolo "venduto" e stato iniziale "pagato"
+OK     secondo ordine sullo stesso articolo → «Articolo non acquistabile»
+OK     eliminazione di un articolo venduto → «Un articolo venduto non si può eliminare»
+OK     recensione prima della consegna → «Si può recensire solo un ordine consegnato, una volta»
+OK     pagato → spedito
+OK     spedito → consegnato
+OK     da consegnato non si avanza da soli (completato solo con la recensione)
+OK     recensione → ordine "completato"
+OK     seconda recensione sullo stesso ordine → «Si può recensire solo un ordine consegnato, una volta»
+OK     derivati aggiornati: giulia.m 3 vendite, media 4,7
+OK     messaggio di chi non partecipa alla conversazione → «Non partecipi a questa conversazione»
+OK     riaprire la chat tra gli stessi utenti non crea una nuova conversazione
+OK     se il prezzo scende sotto un'offerta in attesa, l'offerta viene rifiutata
+OK     registrazione: una riga in UTENTE e una in ACQUIRENTE, nessuna in VENDITORE
+OK     pubblicando diventa anche VENDITORE (generalizzazione sovrapposta)
+OK     foto numerate 1 e 2 (chiave IdArticolo + NumFoto)
+OK     dopo l'eliminazione il venditore resta con 0 articoli (PUBBLICA (0,N))
+OK     i dati sono salvati nel localStorage (chiave rewear_db_v3)
+
+Risultato: 38 prove superate, 0 fallite

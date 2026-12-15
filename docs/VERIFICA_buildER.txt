@@ -1,0 +1,59 @@
+VERIFICA DEI FILE .erschema IN buildER  (fatta il 15/12/2026)
+Editor: https://signortynam.github.io/buildER/  (versione 7.6.1)
+Metodo: Importa/Esporta › «Importa schema .erschema», poi pannello Errors e procedura «Traduci».
+
+1) ReWear_ER_definitivo.erschema  (cardinalità scritte come nel PDF, convenzione della classe)
+   - Importazione riuscita: «Schema importato».
+   - Caricati 16 entità, 19 relazioni, 56 attributi, generalizzazione UTENTE (t,o) → VENDITORE, ACQUIRENTE,
+     ruoli follower/seguito e padre/figlia, cardinalità uguali al PDF.
+   - 1 avviso: «L'entita debole "FOTO_ARTICOLO" non e collegata ad alcun identificatore esterno».
+     Motivo: buildER legge (min,max) come PARTECIPAZIONE dell'entità vicina (convenzione opposta a quella del PDF)
+     e accetta l'identificatore esterno solo se l'entità debole ha (1,1) sulla relazione identificante.
+     Nel PDF vicino a FOTO_ARTICOLO c'è (1,N) = "un articolo ha da 1 a N foto".
+   - Per lo stesso motivo «Traduci» su questo file metterebbe le chiavi esterne dal lato sbagliato
+     (non provato fino in fondo: è la conseguenza della convenzione di buildER).
+   → Usalo per MOSTRARE/MODIFICARE il disegno così com'è nel PDF.
+
+2) ReWear_ER_definitivo_convenzione_buildER.erschema  (stesso schema, ogni cardinalità spostata sull'altro lato)
+   - Importazione riuscita, pannello Errors: «Diagramma valido – Nessun errore o warning».
+   - Traduci: generalizzazione risolta con «Sostituzione» (una tabella per padre e figli, come nel nostro SQL),
+     entità/entità debole/relazioni con le scelte consigliate; PAGATO_CON e SPEDITO_CON (1:1 obbligatorie da
+     entrambe le parti) risolte a mano con «FK su PAGAMENTO» e «FK su SPEDIZIONE».
+   - Risultato «Verifica schema»: 20 tabelle, 20 con PK, 25 foreign key, 4 UNIQUE, 0 errori, 0 avvisi.
+   - Lo schema relazionale generato da buildER (sotto) coincide con il nostro schema logico / rewear.sql
+     (cambiano solo i nomi delle colonne FK, che buildER prefissa con il nome della tabella, e i tipi,
+     che buildER mette tutti VARCHAR(100)).
+   - Unica nota di buildER: PARTECIPA è segnalata come «cardinalità incompleta» perché (2,2) non è 0/1/N;
+     la traduce comunque in tabella con PK (IdConversazione, IdUtente), come la nostra.
+   → Usalo per far generare a buildER lo schema logico / SQL.
+
+Schema relazionale prodotto da buildER (PK tra [ ], FK con :TABELLA):
+ACQUIRENTE(IndirizzoSpedizione, [UTENTE_IdUtente]:UTENTE)
+ARTICOLO([IdArticolo], Titolo, Descrizione, Prezzo, Condizioni, Stato, DataPubblicazione,
+         CATEGORIA_IdCategoria:CATEGORIA, MARCA_IdMarca:MARCA, TAGLIA_IdTaglia:TAGLIA, VENDITORE_UTENTE_IdUtente:VENDITORE)
+CATEGORIA([IdCategoria], Nome, padre_IdCategoria:CATEGORIA)
+COLORE([IdColore], Nome, CodiceHex)
+CONVERSAZIONE([IdConversazione], DataCreazione)
+MARCA([IdMarca], Nome)
+MESSAGGIO([IdMessaggio], Testo, DataOra, Letto, CONVERSAZIONE_IdConversazione:CONVERSAZIONE, UTENTE_IdUtente:UTENTE)
+OFFERTA([IdOfferta], Importo, DataOra, Stato, ACQUIRENTE_UTENTE_IdUtente:ACQUIRENTE, ARTICOLO_IdArticolo:ARTICOLO)
+ORDINE([IdOrdine], DataOra, PrezzoVendita, CostoProtezione, Totale, Stato, ACQUIRENTE_UTENTE_IdUtente:ACQUIRENTE, ARTICOLO_IdArticolo:ARTICOLO)
+PAGAMENTO([IdPagamento], Metodo, DataOra, ORDINE_IdOrdine:ORDINE)
+RECENSIONE([IdRecensione], Voto, Testo, Data, ORDINE_IdOrdine:ORDINE)
+SPEDIZIONE([IdSpedizione], Modalità, Costo, Corriere, CodiceTracking, ORDINE_IdOrdine:ORDINE)
+TAGLIA([IdTaglia], Etichetta, Sistema)
+UTENTE([IdUtente], Username, Email, Città, DataIscrizione)
+VENDITORE(Bio, [UTENTE_IdUtente]:UTENTE)
+FOTO_ARTICOLO([NumFoto], Url, [ARTICOLO_IdArticolo]:ARTICOLO)
+HA_COLORE([ARTICOLO_IdArticolo]:ARTICOLO, [COLORE_IdColore]:COLORE)
+PARTECIPA([CONVERSAZIONE_IdConversazione]:CONVERSAZIONE, [UTENTE_IdUtente]:UTENTE)
+PREFERITO([ACQUIRENTE_UTENTE_IdUtente]:ACQUIRENTE, [ARTICOLO_IdArticolo]:ARTICOLO, DataAggiunta)
+SEGUE([follower_IdUtente]:UTENTE, [seguito_IdUtente]:UTENTE, DataInizio)
+
+Cosa NON fa buildER (e c'è solo in rewear.sql): CHECK, trigger, vista STATISTICHE_VENDITORE,
+FK composta (IdConversazione, IdMittente) → PARTECIPA, UNIQUE su ORDINE.IdArticolo e su PAGAMENTO/SPEDIZIONE/RECENSIONE.IdOrdine
+(buildER conta 4 UNIQUE ma non le mostra nello schema relazionale).
+
+3) ../03_2026-11-27_ER_v1/ReWear_ER_v1.erschema
+   - Importazione riuscita: 14 entità (senza CONVERSAZIONE e MESSAGGIO, con FOTO), 1 avviso uguale al punto 1
+     (entità debole FOTO con (1,N) scritto nella convenzione della classe).

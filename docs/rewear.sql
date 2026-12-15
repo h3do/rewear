@@ -1,8 +1,10 @@
 -- =====================================================================
 -- ReWear – Database del marketplace dell'usato (tema D)
+-- AS 2026/27 · classe 5G · Hedijan Valishta
 -- Schema logico ricavato dal diagramma E/R definitivo + dati di esempio
--- Compatibile con MySQL 8 e MariaDB 10.4+ (phpMyAdmin / XAMPP)
--- Uso: importa questo file in phpMyAdmin, oppure:  mysql -u root -p < rewear.sql
+-- Provato su MariaDB 10.4 (XAMPP / phpMyAdmin). Compatibile con MySQL 8.
+-- Uso: importa questo file in phpMyAdmin (scheda Importa), oppure:
+--      mysql -u root -p < rewear.sql
 -- =====================================================================
 
 DROP DATABASE IF EXISTS rewear;
@@ -12,17 +14,17 @@ USE rewear;
 -- ---------- UTENTE e generalizzazione (totale, sovrapposta) ----------
 -- Traduzione scelta: una tabella per il padre e una per ogni figlia.
 -- La chiave delle figlie è anche chiave esterna verso UTENTE.
+-- "Sovrapposta": lo stesso IdUtente può stare sia in VENDITORE sia in ACQUIRENTE.
 CREATE TABLE UTENTE (
   IdUtente        INT          PRIMARY KEY,
-  Username        VARCHAR(30)  NOT NULL UNIQUE,
-  Email           VARCHAR(100) NOT NULL UNIQUE,
+  Username        VARCHAR(30)  NOT NULL UNIQUE CHECK (CHAR_LENGTH(Username) >= 3),
+  Email           VARCHAR(100) NOT NULL UNIQUE CHECK (Email LIKE '%_@_%._%'),
   Citta           VARCHAR(50)  NULL,
   DataIscrizione  DATE         NOT NULL
 );
 CREATE TABLE VENDITORE (
   IdUtente        INT          PRIMARY KEY,
   Bio             VARCHAR(300) NULL,
-  NumeroVendite   INT          NOT NULL DEFAULT 0 CHECK (NumeroVendite >= 0),
   FOREIGN KEY (IdUtente) REFERENCES UTENTE(IdUtente) ON DELETE CASCADE
 );
 CREATE TABLE ACQUIRENTE (
@@ -45,7 +47,8 @@ CREATE TABLE SEGUE (
 CREATE TABLE CATEGORIA (
   IdCategoria INT         PRIMARY KEY,
   Nome        VARCHAR(50) NOT NULL,
-  IdPadre     INT         NULL,          -- SOTTOCATEGORIA (ricorsiva 1:N)
+  IdPadre     INT         NULL,          -- SOTTOCATEGORIA (ricorsiva 1:N): NULL = categoria principale
+  CHECK (IdPadre IS NULL OR IdPadre <> IdCategoria),
   FOREIGN KEY (IdPadre) REFERENCES CATEGORIA(IdCategoria)
 );
 CREATE TABLE TAGLIA (
@@ -61,24 +64,13 @@ CREATE TABLE MARCA (
 CREATE TABLE COLORE (
   IdColore  INT         PRIMARY KEY,
   Nome      VARCHAR(30) NOT NULL UNIQUE,
-  CodiceHex CHAR(7)     NOT NULL
-);
-
--- ---------- ORDINE (prima di ARTICOLO, che lo referenzia) ----------
-CREATE TABLE ORDINE (
-  IdOrdine        INT          PRIMARY KEY,
-  DataOra         DATETIME     NOT NULL,
-  Totale          DECIMAL(8,2) NOT NULL CHECK (Totale > 0),
-  CostoProtezione DECIMAL(6,2) NOT NULL CHECK (CostoProtezione >= 0),
-  Stato           VARCHAR(12)  NOT NULL CHECK (Stato IN ('pagato','spedito','consegnato','completato','annullato')),
-  IdAcquirente    INT          NOT NULL,   -- EFFETTUA (1:N)
-  FOREIGN KEY (IdAcquirente) REFERENCES ACQUIRENTE(IdUtente)
+  CodiceHex CHAR(7)     NOT NULL CHECK (CodiceHex LIKE '#______')
 );
 
 -- ---------- ARTICOLO ----------
 CREATE TABLE ARTICOLO (
   IdArticolo        INT           PRIMARY KEY,
-  Titolo            VARCHAR(80)   NOT NULL,
+  Titolo            VARCHAR(80)   NOT NULL CHECK (CHAR_LENGTH(Titolo) >= 5),
   Descrizione       VARCHAR(1000) NULL,
   Prezzo            DECIMAL(7,2)  NOT NULL CHECK (Prezzo > 0),
   Condizioni        VARCHAR(25)   NOT NULL CHECK (Condizioni IN ('nuovo con cartellino','ottime','buone','discrete')),
@@ -86,16 +78,14 @@ CREATE TABLE ARTICOLO (
   DataPubblicazione DATE          NOT NULL,
   IdVenditore       INT           NOT NULL,  -- PUBBLICA (1:N)
   IdCategoria       INT           NOT NULL,  -- APPARTIENE (N:1)
-  IdTaglia          INT           NULL,      -- HA_TAGLIA (0,1)
-  IdMarca           INT           NULL,      -- DI_MARCA (0,1)
-  IdOrdine          INT           NULL,      -- INCLUDE (0,1): valorizzato quando l'articolo è venduto
+  IdTaglia          INT           NULL,      -- HA_TAGLIA: taglia facoltativa
+  IdMarca           INT           NULL,      -- DI_MARCA: marca facoltativa
   FOREIGN KEY (IdVenditore) REFERENCES VENDITORE(IdUtente),
   FOREIGN KEY (IdCategoria) REFERENCES CATEGORIA(IdCategoria),
   FOREIGN KEY (IdTaglia)    REFERENCES TAGLIA(IdTaglia),
-  FOREIGN KEY (IdMarca)     REFERENCES MARCA(IdMarca),
-  FOREIGN KEY (IdOrdine)    REFERENCES ORDINE(IdOrdine)
+  FOREIGN KEY (IdMarca)     REFERENCES MARCA(IdMarca)
 );
--- Entità debole: identificata da IdArticolo (relazione identificante HA_FOTO) + NumFoto
+-- Entità debole: identificata da IdArticolo (relazione identificante HA_FOTO) + NumFoto (chiave parziale)
 CREATE TABLE FOTO_ARTICOLO (
   IdArticolo INT          NOT NULL,
   NumFoto    INT          NOT NULL CHECK (NumFoto BETWEEN 1 AND 20),
@@ -131,11 +121,28 @@ CREATE TABLE OFFERTA (
   FOREIGN KEY (IdArticolo)   REFERENCES ARTICOLO(IdArticolo) ON DELETE CASCADE
 );
 
--- ---------- Relazioni 1:1 con ORDINE: chiave esterna UNIQUE ----------
+-- ---------- ORDINE ----------
+-- INCLUDE è 1:1 (ogni ordine contiene UN articolo, un articolo è venduto al massimo una volta):
+-- la chiave esterna sta nel lato obbligatorio (ORDINE), NOT NULL e UNIQUE.
+CREATE TABLE ORDINE (
+  IdOrdine        INT          PRIMARY KEY,
+  DataOra         DATETIME     NOT NULL,
+  PrezzoVendita   DECIMAL(7,2) NOT NULL CHECK (PrezzoVendita > 0),   -- listino o offerta accettata
+  CostoProtezione DECIMAL(6,2) NOT NULL CHECK (CostoProtezione >= 0),
+  Totale          DECIMAL(8,2) NOT NULL,                             -- = PrezzoVendita + CostoProtezione + SPEDIZIONE.Costo
+  Stato           VARCHAR(12)  NOT NULL DEFAULT 'pagato' CHECK (Stato IN ('pagato','spedito','consegnato','completato')),
+  IdAcquirente    INT          NOT NULL,          -- EFFETTUA (1:N)
+  IdArticolo      INT          NOT NULL UNIQUE,   -- INCLUDE (1:1)
+  CHECK (Totale >= PrezzoVendita + CostoProtezione),
+  FOREIGN KEY (IdAcquirente) REFERENCES ACQUIRENTE(IdUtente),
+  FOREIGN KEY (IdArticolo)   REFERENCES ARTICOLO(IdArticolo)
+);
+
+-- ---------- Relazioni 1:1 con ORDINE: chiave esterna NOT NULL UNIQUE ----------
+-- L'importo pagato NON è ripetuto in PAGAMENTO: è il Totale dell'ORDINE (niente dati duplicati).
 CREATE TABLE PAGAMENTO (
   IdPagamento INT          PRIMARY KEY,
   Metodo      VARCHAR(12)  NOT NULL CHECK (Metodo IN ('carta','paypal','portafoglio')),
-  Importo     DECIMAL(8,2) NOT NULL CHECK (Importo > 0),
   DataOra     DATETIME     NOT NULL,
   IdOrdine    INT          NOT NULL UNIQUE,  -- PAGATO_CON (1:1)
   FOREIGN KEY (IdOrdine) REFERENCES ORDINE(IdOrdine)
@@ -146,7 +153,7 @@ CREATE TABLE SPEDIZIONE (
   Costo          DECIMAL(5,2) NOT NULL CHECK (Costo >= 0),
   Corriere       VARCHAR(30)  NOT NULL,
   CodiceTracking VARCHAR(40)  NOT NULL UNIQUE,
-  IdOrdine       INT          NOT NULL UNIQUE,  -- SPEDITO_CON (ORDINE 0,1 – SPEDIZIONE 1,1)
+  IdOrdine       INT          NOT NULL UNIQUE,  -- SPEDITO_CON (1:1)
   FOREIGN KEY (IdOrdine) REFERENCES ORDINE(IdOrdine)
 );
 CREATE TABLE RECENSIONE (
@@ -154,7 +161,7 @@ CREATE TABLE RECENSIONE (
   Voto         INT          NOT NULL CHECK (Voto BETWEEN 1 AND 5),
   Testo        VARCHAR(500) NULL,
   Data         DATE         NOT NULL,
-  IdOrdine     INT          NOT NULL UNIQUE,  -- RICEVE (ORDINE 0,1 – RECENSIONE 1,1)
+  IdOrdine     INT          NOT NULL UNIQUE,  -- RICEVE (1:1, la recensione è facoltativa)
   FOREIGN KEY (IdOrdine) REFERENCES ORDINE(IdOrdine)
 );
 
@@ -163,24 +170,25 @@ CREATE TABLE CONVERSAZIONE (
   IdConversazione INT      PRIMARY KEY,
   DataCreazione   DATETIME NOT NULL
 );
--- PARTECIPA (N:M) -> tabella ponte. Il vincolo (2,2) lato CONVERSAZIONE
--- (esattamente 2 partecipanti) è un vincolo che l'applicazione deve garantire.
+-- PARTECIPA (N:M) -> tabella ponte. Il massimo di 2 partecipanti è controllato da un trigger (sotto).
 CREATE TABLE PARTECIPA (
-  IdUtente        INT NOT NULL,
   IdConversazione INT NOT NULL,
-  PRIMARY KEY (IdUtente, IdConversazione),
+  IdUtente        INT NOT NULL,
+  PRIMARY KEY (IdConversazione, IdUtente),
   FOREIGN KEY (IdUtente)        REFERENCES UTENTE(IdUtente) ON DELETE CASCADE,
   FOREIGN KEY (IdConversazione) REFERENCES CONVERSAZIONE(IdConversazione) ON DELETE CASCADE
 );
 CREATE TABLE MESSAGGIO (
   IdMessaggio     INT          PRIMARY KEY,
-  Testo           VARCHAR(500) NOT NULL,
+  Testo           VARCHAR(500) NOT NULL CHECK (CHAR_LENGTH(TRIM(Testo)) > 0),
   DataOra         DATETIME     NOT NULL,
   Letto           BOOLEAN      NOT NULL DEFAULT FALSE,
   IdConversazione INT          NOT NULL,  -- CONTIENE (1:N)
   IdMittente      INT          NOT NULL,  -- INVIA (1:N)
   FOREIGN KEY (IdConversazione) REFERENCES CONVERSAZIONE(IdConversazione) ON DELETE CASCADE,
-  FOREIGN KEY (IdMittente)      REFERENCES UTENTE(IdUtente)
+  FOREIGN KEY (IdMittente)      REFERENCES UTENTE(IdUtente),
+  -- il mittente deve essere uno dei due partecipanti della conversazione
+  FOREIGN KEY (IdConversazione, IdMittente) REFERENCES PARTECIPA(IdConversazione, IdUtente) ON DELETE CASCADE
 );
 
 -- =====================================================================
@@ -194,11 +202,11 @@ INSERT INTO UTENTE (IdUtente, Username, Email, Citta, DataIscrizione) VALUES
   (4, 'luca_b', 'luca.b@esempio.it', 'Roma', '2025-01-08'),
   (5, 'anna.vintage', 'anna.vintage@esempio.it', NULL, '2024-06-30');
 
-INSERT INTO VENDITORE (IdUtente, Bio, NumeroVendite) VALUES
-  (1, 'Svuoto l''armadio: capi tenuti bene, spedisco in 24 ore.', 2),
-  (3, NULL, 0),
-  (4, 'Streetwear e accessori.', 0),
-  (5, 'Amo il vintage anni ''80 e ''90.', 0);
+INSERT INTO VENDITORE (IdUtente, Bio) VALUES
+  (1, 'Svuoto l''armadio: capi tenuti bene, spedisco in 24 ore.'),
+  (3, NULL),
+  (4, 'Streetwear e accessori.'),
+  (5, 'Amo il vintage anni ''80 e ''90.');
 
 INSERT INTO ACQUIRENTE (IdUtente, IndirizzoSpedizione) VALUES
   (1, 'Via Torino 14, 20123 Milano'),
@@ -321,41 +329,37 @@ INSERT INTO COLORE (IdColore, Nome, CodiceHex) VALUES
   (9, 'Grigio', '#9E9E9E'),
   (10, 'Viola', '#7E57C2');
 
-INSERT INTO ORDINE (IdOrdine, DataOra, Totale, CostoProtezione, Stato, IdAcquirente) VALUES
-  (1, '2026-11-02 18:32:00', 18.39, 1.4, 'completato', 2),
-  (2, '2026-11-05 09:10:00', 26.79, 1.8, 'completato', 3);
-
-INSERT INTO ARTICOLO (IdArticolo, Titolo, Descrizione, Prezzo, Condizioni, Stato, DataPubblicazione, IdVenditore, IdCategoria, IdTaglia, IdMarca, IdOrdine) VALUES
-  (1, 'Giacca di jeans vintage anni ''90', 'Giacca in denim originale anni ''90, lavaggio medio. Indossata poche volte, nessun difetto. Spalle 46 cm, lunghezza 64 cm, maniche 62 cm.', 25, 'ottime', 'disponibile', '2026-11-22', 1, 211, 3, 1, NULL),
-  (2, 'Sneakers in pelle bianche', 'Sneakers in pelle, suola un po'' consumata ma ancora in ottimo stato. Lavate.', 40, 'buone', 'disponibile', '2026-11-21', 3, 221, 10, 2, NULL),
-  (3, 'Vestito midi a fiori', 'Mai indossato, ha ancora il cartellino. Tessuto leggero, perfetto per la primavera.', 18.5, 'nuovo con cartellino', 'disponibile', '2026-11-23', 1, 111, 2, 3, NULL),
-  (4, 'Borsa a tracolla', 'Borsa in ecopelle con tracolla regolabile. Interno pulito, nessun graffio.', 32, 'ottime', 'disponibile', '2026-11-18', 1, 131, NULL, 4, NULL),
-  (5, 'Jeans 501 straight', 'Modello classico 501, vestibilità dritta. Leggermente scolorito sulle ginocchia (vedi foto).', 15, 'buone', 'disponibile', '2026-11-20', 3, 212, 13, 1, NULL),
-  (6, 'Stivaletti in camoscio', 'Stivaletti in camoscio marrone, trattati con spray impermeabile.', 45, 'ottime', 'disponibile', '2026-11-19', 4, 122, 7, 5, NULL),
-  (7, 'Sciarpa in lana', 'Sciarpa morbida in misto lana, 180 cm.', 9, 'ottime', 'disponibile', '2026-11-15', 1, 141, NULL, 6, NULL),
-  (8, 'Occhiali da sole', 'Occhiali da sole con custodia originale. Lenti senza graffi.', 35, 'buone', 'disponibile', '2026-11-17', 3, 232, NULL, 7, NULL),
-  (9, 'T-shirt basic in cotone', 'T-shirt in cotone pesante, vestibilità regolare.', 10, 'ottime', 'disponibile', '2026-11-21', 4, 213, 4, 8, NULL),
-  (10, 'Cappellino con visiera', 'Cappellino regolabile, mai usato.', 12, 'nuovo con cartellino', 'disponibile', '2026-11-16', 4, 231, NULL, 9, NULL),
-  (11, 'Top in cotone', 'Top leggero in cotone, scollo a V.', 8, 'ottime', 'disponibile', '2026-11-22', 5, 112, 3, 12, NULL),
-  (12, 'Parka imbottito', 'Parka caldo con cappuccio, perfetto per l''inverno. Zip funzionante.', 38, 'buone', 'disponibile', '2026-11-20', 5, 211, 4, 10, NULL),
-  (13, 'Décolleté rosse', 'Décolleté con tacco 8 cm, indossate una sola volta.', 20, 'ottime', 'disponibile', '2026-11-14', 5, 121, 6, 3, NULL),
-  (14, 'Zaino da scuola', 'Zaino capiente con tasca per il PC. Qualche segno di usura.', 16, 'discrete', 'disponibile', '2026-11-12', 4, 132, NULL, 13, NULL),
-  (15, 'Camicia bianca slim', 'Camicia in cotone, colletto francese. Stirata.', 7, 'ottime', 'disponibile', '2026-11-23', 3, 214, 3, 11, NULL),
-  (16, 'Orsetto di peluche', 'Peluche vintage, lavato a mano. Ideale da collezione.', 6, 'buone', 'disponibile', '2026-11-10', 5, 311, NULL, NULL, NULL),
-  (17, 'Guanti in pelle', 'Guanti in vera pelle foderati.', 14, 'ottime', 'venduto', '2026-10-28', 1, 141, NULL, NULL, 1),
-  (18, 'Kimono leggero', 'Kimono a fantasia, taglia unica.', 22, 'ottime', 'venduto', '2026-10-30', 1, 112, 3, 12, 2),
-  (19, 'Console portatile con 2 giochi', 'Console portatile funzionante, con caricatore e due giochi. Qualche graffio sul retro.', 120, 'buone', 'disponibile', '2026-11-29', 4, 511, NULL, 15, NULL),
-  (20, 'Smartphone 128 GB', 'Batteria all''88%, sempre usato con cover e pellicola. Sbloccato per tutti gli operatori.', 180, 'ottime', 'disponibile', '2026-11-28', 3, 521, NULL, 16, NULL),
-  (21, 'Cuffie wireless', 'Cuffie senza fili con cancellazione del rumore, custodia inclusa.', 45, 'ottime', 'disponibile', '2026-11-30', 1, 531, NULL, 17, NULL),
-  (22, 'Romanzi in edizione tascabile (3 libri)', 'Tre romanzi in edizione tascabile, letti una volta.', 9, 'buone', 'disponibile', '2026-11-27', 5, 611, NULL, NULL, NULL),
-  (23, 'Manga volume 1', 'Primo volume, copertina perfetta.', 4, 'ottime', 'disponibile', '2026-11-26', 4, 612, NULL, NULL, NULL),
-  (24, 'Vinile anni ''80', 'Disco in vinile originale, copertina con piccoli segni del tempo.', 15, 'buone', 'disponibile', '2026-11-25', 5, 621, NULL, NULL, NULL),
-  (25, 'Pianta con vaso in ceramica', 'Pianta da interno sana, con vaso in ceramica.', 12, 'ottime', 'disponibile', '2026-11-29', 3, 411, NULL, NULL, NULL),
-  (26, 'Lampada da scrivania', 'Lampada orientabile con lampadina LED inclusa.', 10, 'buone', 'disponibile', '2026-11-24', 1, 412, NULL, 18, NULL),
-  (27, 'Set di 4 tazze', 'Quattro tazze in ceramica, mai usate.', 8, 'nuovo con cartellino', 'disponibile', '2026-11-28', 5, 421, NULL, NULL, NULL),
-  (28, 'Pallone da basket', 'Pallone misura 7, gonfiato e pronto per giocare.', 9, 'buone', 'disponibile', '2026-11-27', 4, 721, NULL, 19, NULL),
-  (29, 'Skateboard completo', 'Tavola completa di ruote e cuscinetti, ottima per iniziare.', 25, 'buone', 'disponibile', '2026-11-30', 4, 711, NULL, NULL, NULL),
-  (30, 'Puzzle da 1000 pezzi', 'Completo di tutti i pezzi (contati!).', 7, 'ottime', 'disponibile', '2026-11-26', 5, 312, NULL, NULL, NULL);
+INSERT INTO ARTICOLO (IdArticolo, Titolo, Descrizione, Prezzo, Condizioni, Stato, DataPubblicazione, IdVenditore, IdCategoria, IdTaglia, IdMarca) VALUES
+  (1, 'Giacca di jeans vintage anni ''90', 'Giacca in denim originale anni ''90, lavaggio medio. Indossata poche volte, nessun difetto. Spalle 46 cm, lunghezza 64 cm, maniche 62 cm.', 25, 'ottime', 'disponibile', '2026-11-22', 1, 211, 3, 1),
+  (2, 'Sneakers in pelle bianche', 'Sneakers in pelle, suola un po'' consumata ma ancora in ottimo stato. Lavate.', 40, 'buone', 'disponibile', '2026-11-21', 3, 221, 10, 2),
+  (3, 'Vestito midi a fiori', 'Mai indossato, ha ancora il cartellino. Tessuto leggero, perfetto per la primavera.', 18.5, 'nuovo con cartellino', 'disponibile', '2026-11-23', 1, 111, 2, 3),
+  (4, 'Borsa a tracolla', 'Borsa in ecopelle con tracolla regolabile. Interno pulito, nessun graffio.', 32, 'ottime', 'disponibile', '2026-11-18', 1, 131, NULL, 4),
+  (5, 'Jeans 501 straight', 'Modello classico 501, vestibilità dritta. Leggermente scolorito sulle ginocchia (vedi foto).', 15, 'buone', 'disponibile', '2026-11-20', 3, 212, 13, 1),
+  (6, 'Stivaletti in camoscio', 'Stivaletti in camoscio marrone, trattati con spray impermeabile.', 45, 'ottime', 'disponibile', '2026-11-19', 4, 122, 7, 5),
+  (7, 'Sciarpa in lana', 'Sciarpa morbida in misto lana, 180 cm.', 9, 'ottime', 'disponibile', '2026-11-15', 1, 141, NULL, 6),
+  (8, 'Occhiali da sole', 'Occhiali da sole con custodia originale. Lenti senza graffi.', 35, 'buone', 'disponibile', '2026-11-17', 3, 232, NULL, 7),
+  (9, 'T-shirt basic in cotone', 'T-shirt in cotone pesante, vestibilità regolare.', 10, 'ottime', 'venduto', '2026-11-21', 4, 213, 4, 8),
+  (10, 'Cappellino con visiera', 'Cappellino regolabile, mai usato.', 12, 'nuovo con cartellino', 'disponibile', '2026-11-16', 4, 231, NULL, 9),
+  (11, 'Top in cotone', 'Top leggero in cotone, scollo a V.', 8, 'ottime', 'disponibile', '2026-11-22', 5, 112, 3, 12),
+  (12, 'Parka imbottito', 'Parka caldo con cappuccio, perfetto per l''inverno. Zip funzionante.', 38, 'buone', 'disponibile', '2026-11-20', 5, 211, 4, 10),
+  (13, 'Décolleté rosse', 'Décolleté con tacco 8 cm, indossate una sola volta.', 20, 'ottime', 'disponibile', '2026-11-14', 5, 121, 6, 3),
+  (14, 'Zaino da scuola', 'Zaino capiente con tasca per il PC. Qualche segno di usura.', 16, 'discrete', 'disponibile', '2026-11-12', 4, 132, NULL, 13),
+  (15, 'Camicia bianca slim', 'Camicia in cotone, colletto francese. Stirata.', 7, 'ottime', 'disponibile', '2026-11-23', 3, 214, 3, 11),
+  (16, 'Orsetto di peluche', 'Peluche vintage, lavato a mano. Ideale da collezione.', 6, 'buone', 'disponibile', '2026-11-10', 5, 311, NULL, NULL),
+  (17, 'Guanti in pelle', 'Guanti in vera pelle foderati.', 14, 'ottime', 'venduto', '2026-10-28', 1, 141, NULL, NULL),
+  (18, 'Kimono leggero', 'Kimono a fantasia, taglia unica.', 22, 'ottime', 'venduto', '2026-10-30', 1, 112, 3, 12),
+  (19, 'Console portatile con 2 giochi', 'Console portatile funzionante, con caricatore e due giochi. Qualche graffio sul retro.', 120, 'buone', 'disponibile', '2026-11-29', 4, 511, NULL, 15),
+  (20, 'Smartphone 128 GB', 'Batteria all''88%, sempre usato con cover e pellicola. Sbloccato per tutti gli operatori.', 180, 'ottime', 'disponibile', '2026-11-28', 3, 521, NULL, 16),
+  (21, 'Cuffie wireless', 'Cuffie senza fili con cancellazione del rumore, custodia inclusa.', 45, 'ottime', 'disponibile', '2026-11-30', 1, 531, NULL, 17),
+  (22, 'Romanzi in edizione tascabile (3 libri)', 'Tre romanzi in edizione tascabile, letti una volta.', 9, 'buone', 'disponibile', '2026-11-27', 5, 611, NULL, NULL),
+  (23, 'Manga volume 1', 'Primo volume, copertina perfetta.', 4, 'ottime', 'disponibile', '2026-11-26', 4, 612, NULL, NULL),
+  (24, 'Vinile anni ''80', 'Disco in vinile originale, copertina con piccoli segni del tempo.', 15, 'buone', 'disponibile', '2026-11-25', 5, 621, NULL, NULL),
+  (25, 'Pianta con vaso in ceramica', 'Pianta da interno sana, con vaso in ceramica.', 12, 'ottime', 'disponibile', '2026-11-29', 3, 411, NULL, NULL),
+  (26, 'Lampada da scrivania', 'Lampada orientabile con lampadina LED inclusa.', 10, 'buone', 'disponibile', '2026-11-24', 1, 412, NULL, 18),
+  (27, 'Set di 4 tazze', 'Quattro tazze in ceramica, mai usate.', 8, 'nuovo con cartellino', 'disponibile', '2026-11-28', 5, 421, NULL, NULL),
+  (28, 'Pallone da basket', 'Pallone misura 7, gonfiato e pronto per giocare.', 9, 'buone', 'disponibile', '2026-11-27', 4, 721, NULL, 19),
+  (29, 'Skateboard completo', 'Tavola completa di ruote e cuscinetti, ottima per iniziare.', 25, 'buone', 'disponibile', '2026-11-30', 4, 711, NULL, NULL),
+  (30, 'Puzzle da 1000 pezzi', 'Completo di tutti i pezzi (contati!).', 7, 'ottime', 'disponibile', '2026-11-26', 5, 312, NULL, NULL);
 
 INSERT INTO FOTO_ARTICOLO (IdArticolo, NumFoto, Url) VALUES
   (1, 1, 'img/articoli/a1_1.jpg'),
@@ -470,31 +474,154 @@ INSERT INTO PREFERITO (IdAcquirente, IdArticolo, DataAggiunta) VALUES
 
 INSERT INTO OFFERTA (IdOfferta, Importo, DataOra, Stato, IdAcquirente, IdArticolo) VALUES
   (1, 20, '2026-11-23 18:20:00', 'in attesa', 2, 1),
-  (2, 28, '2026-11-20 10:05:00', 'rifiutata', 3, 4);
+  (2, 28, '2026-11-20 10:05:00', 'rifiutata', 3, 4),
+  (3, 8, '2026-11-25 10:00:00', 'accettata', 1, 9);
 
-INSERT INTO PAGAMENTO (IdPagamento, Metodo, Importo, DataOra, IdOrdine) VALUES
-  (1, 'carta', 18.39, '2026-11-02 18:32:00', 1),
-  (2, 'paypal', 26.79, '2026-11-05 09:10:00', 2);
+INSERT INTO ORDINE (IdOrdine, DataOra, PrezzoVendita, CostoProtezione, Totale, Stato, IdAcquirente, IdArticolo) VALUES
+  (1, '2026-11-02 18:32:00', 14, 1.4, 18.39, 'completato', 2, 17),
+  (2, '2026-11-05 09:10:00', 22, 1.8, 26.79, 'completato', 3, 18),
+  (3, '2026-11-25 12:30:00', 8, 1.1, 13.59, 'spedito', 1, 9);
+
+INSERT INTO PAGAMENTO (IdPagamento, Metodo, DataOra, IdOrdine) VALUES
+  (1, 'carta', '2026-11-02 18:32:00', 1),
+  (2, 'paypal', '2026-11-05 09:10:00', 2),
+  (3, 'carta', '2026-11-25 12:30:00', 3);
 
 INSERT INTO SPEDIZIONE (IdSpedizione, Modalita, Costo, Corriere, CodiceTracking, IdOrdine) VALUES
   (1, 'punto di ritiro', 2.99, 'InPost', 'IP4829301IT', 1),
-  (2, 'punto di ritiro', 2.99, 'InPost', 'IP4830552IT', 2);
+  (2, 'punto di ritiro', 2.99, 'InPost', 'IP4830552IT', 2),
+  (3, 'domicilio', 4.49, 'BRT', 'BRT0581734IT', 3);
 
 INSERT INTO RECENSIONE (IdRecensione, Voto, Testo, Data, IdOrdine) VALUES
   (1, 5, 'Spedizione velocissima, guanti identici alle foto!', '2026-11-06', 1),
   (2, 4, 'Tutto ok, pacco un po'' rovinato ma articolo perfetto.', '2026-11-09', 2);
 
 INSERT INTO CONVERSAZIONE (IdConversazione, DataCreazione) VALUES
-  (1, '2026-11-23 18:10:00');
+  (1, '2026-11-23 18:10:00'),
+  (2, '2026-11-25 10:00:00');
 
-INSERT INTO PARTECIPA (IdUtente, IdConversazione) VALUES
+INSERT INTO PARTECIPA (IdConversazione, IdUtente) VALUES
   (1, 1),
-  (2, 1);
+  (1, 2),
+  (2, 1),
+  (2, 4);
 
 INSERT INTO MESSAGGIO (IdMessaggio, Testo, DataOra, Letto, IdConversazione, IdMittente) VALUES
   (1, 'Ciao! La giacca di jeans è ancora disponibile?', '2026-11-23 18:10:00', TRUE, 1, 2),
   (2, 'Ciao, sì! È in ottime condizioni 😊', '2026-11-23 18:14:00', TRUE, 1, 1),
-  (3, 'Ti ho fatto un''offerta di 20,00 €, va bene?', '2026-11-23 18:20:00', FALSE, 1, 2);
+  (3, 'Ti ho fatto un''offerta di 20,00 €, va bene?', '2026-11-23 18:20:00', FALSE, 1, 2),
+  (4, 'Ho fatto un''offerta di 8,00 € per "T-shirt basic in cotone".', '2026-11-25 10:00:00', TRUE, 2, 1),
+  (5, 'Ho accettato la tua offerta di 8,00 €! L''articolo è riservato per te: puoi completare l''acquisto.', '2026-11-25 11:05:00', TRUE, 2, 4);
+
+-- =====================================================================
+-- REGOLE CHE COINVOLGONO PIÙ TABELLE (trigger)
+-- Un CHECK può guardare solo la riga che sta inserendo: per confrontare
+-- dati di tabelle diverse servono i trigger. SIGNAL blocca l'operazione.
+-- =====================================================================
+DELIMITER $$
+
+-- Offerta: non sul proprio articolo, solo su articoli disponibili, importo minore del prezzo
+CREATE TRIGGER OFFERTA_controlli BEFORE INSERT ON OFFERTA FOR EACH ROW
+BEGIN
+  DECLARE vVenditore INT; DECLARE vPrezzo DECIMAL(7,2); DECLARE vStato VARCHAR(12);
+  SELECT IdVenditore, Prezzo, Stato INTO vVenditore, vPrezzo, vStato FROM ARTICOLO WHERE IdArticolo = NEW.IdArticolo;
+  IF vVenditore = NEW.IdAcquirente THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Non puoi fare offerte sui tuoi articoli'; END IF;
+  IF vStato <> 'disponibile' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Articolo non disponibile'; END IF;
+  IF NEW.Importo >= vPrezzo THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'L''offerta deve essere minore del prezzo'; END IF;
+  IF NEW.Stato <> 'in attesa' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Una nuova offerta parte sempre in attesa'; END IF;
+END$$
+
+-- Risposta a un'offerta: solo da "in attesa"; se accettata l'articolo diventa riservato
+CREATE TRIGGER OFFERTA_risposta BEFORE UPDATE ON OFFERTA FOR EACH ROW
+BEGIN
+  IF NEW.Stato <> OLD.Stato AND OLD.Stato <> 'in attesa' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Si può rispondere solo a un''offerta in attesa'; END IF;
+  IF NEW.Stato = 'accettata' AND OLD.Stato = 'in attesa' AND
+     (SELECT Stato FROM ARTICOLO WHERE IdArticolo = NEW.IdArticolo) <> 'disponibile' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'L''articolo ha già un''offerta accettata o è venduto'; END IF;
+END$$
+CREATE TRIGGER OFFERTA_accettata AFTER UPDATE ON OFFERTA FOR EACH ROW
+BEGIN
+  IF NEW.Stato = 'accettata' AND OLD.Stato = 'in attesa' THEN
+    UPDATE ARTICOLO SET Stato = 'riservato' WHERE IdArticolo = NEW.IdArticolo;
+  END IF;
+END$$
+
+-- Ordine: niente acquisti dei propri articoli; articolo disponibile, oppure riservato per chi ha
+-- l'offerta accettata; PrezzoVendita = offerta accettata (se c'è) oppure prezzo di listino;
+-- CostoProtezione = 0,70 + 5%; un nuovo ordine parte dallo stato "pagato"
+CREATE TRIGGER ORDINE_controlli BEFORE INSERT ON ORDINE FOR EACH ROW
+BEGIN
+  DECLARE vVenditore INT; DECLARE vPrezzo DECIMAL(7,2); DECLARE vStato VARCHAR(12); DECLARE vOfferta DECIMAL(7,2);
+  SELECT IdVenditore, Prezzo, Stato INTO vVenditore, vPrezzo, vStato FROM ARTICOLO WHERE IdArticolo = NEW.IdArticolo;
+  SET vOfferta = (SELECT Importo FROM OFFERTA WHERE IdArticolo = NEW.IdArticolo AND IdAcquirente = NEW.IdAcquirente AND Stato = 'accettata' LIMIT 1);
+  IF vVenditore = NEW.IdAcquirente THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Non puoi comprare i tuoi articoli'; END IF;
+  IF vStato = 'venduto' OR (vStato = 'riservato' AND vOfferta IS NULL) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Articolo non acquistabile'; END IF;
+  IF NEW.PrezzoVendita <> COALESCE(vOfferta, vPrezzo) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'PrezzoVendita deve essere l''offerta accettata o il prezzo di listino'; END IF;
+  IF NEW.CostoProtezione <> ROUND(0.70 + NEW.PrezzoVendita * 0.05, 2) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'CostoProtezione errato (0,70 + 5%)'; END IF;
+  IF NEW.Stato <> 'pagato' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Un nuovo ordine parte dallo stato pagato'; END IF;
+END$$
+CREATE TRIGGER ORDINE_venduto AFTER INSERT ON ORDINE FOR EACH ROW
+BEGIN
+  UPDATE ARTICOLO SET Stato = 'venduto' WHERE IdArticolo = NEW.IdArticolo;
+END$$
+-- Stati dell'ordine: solo in avanti, un passo alla volta (pagato → spedito → consegnato → completato)
+CREATE TRIGGER ORDINE_stati BEFORE UPDATE ON ORDINE FOR EACH ROW
+BEGIN
+  IF NEW.Stato <> OLD.Stato AND NOT (
+       (OLD.Stato = 'pagato' AND NEW.Stato = 'spedito') OR
+       (OLD.Stato = 'spedito' AND NEW.Stato = 'consegnato') OR
+       (OLD.Stato = 'consegnato' AND NEW.Stato = 'completato')) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Passaggio di stato dell''ordine non valido'; END IF;
+  IF NEW.Stato = 'completato' AND OLD.Stato <> 'completato' AND NOT EXISTS (SELECT * FROM RECENSIONE WHERE IdOrdine = NEW.IdOrdine) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Un ordine diventa completato con la recensione'; END IF;
+END$$
+
+-- Spedizione: il Totale dell'ordine deve essere prezzo + protezione + costo della spedizione
+CREATE TRIGGER SPEDIZIONE_totale BEFORE INSERT ON SPEDIZIONE FOR EACH ROW
+BEGIN
+  IF (SELECT Totale FROM ORDINE WHERE IdOrdine = NEW.IdOrdine) <>
+     (SELECT PrezzoVendita + CostoProtezione FROM ORDINE WHERE IdOrdine = NEW.IdOrdine) + NEW.Costo THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Totale ordine diverso da prezzo + protezione + spedizione'; END IF;
+END$$
+
+-- Recensione: solo dopo la consegna; poi l'ordine diventa "completato"
+CREATE TRIGGER RECENSIONE_dopo_consegna BEFORE INSERT ON RECENSIONE FOR EACH ROW
+BEGIN
+  IF (SELECT Stato FROM ORDINE WHERE IdOrdine = NEW.IdOrdine) <> 'consegnato' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Si può recensire solo un ordine consegnato'; END IF;
+END$$
+CREATE TRIGGER RECENSIONE_completa AFTER INSERT ON RECENSIONE FOR EACH ROW
+BEGIN
+  UPDATE ORDINE SET Stato = 'completato' WHERE IdOrdine = NEW.IdOrdine;
+END$$
+
+-- Conversazione: al massimo 2 partecipanti (il minimo di 2 lo garantisce l'app, che li inserisce insieme)
+CREATE TRIGGER PARTECIPA_max2 BEFORE INSERT ON PARTECIPA FOR EACH ROW
+BEGIN
+  IF (SELECT COUNT(*) FROM PARTECIPA WHERE IdConversazione = NEW.IdConversazione) >= 2 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Una conversazione ha esattamente due partecipanti'; END IF;
+END$$
+
+DELIMITER ;
+
+-- =====================================================================
+-- ATTRIBUTI DERIVATI: NumeroVendite e ValutazioneMedia del venditore
+-- Non sono colonne (non possono diventare sbagliati): li calcola questa vista.
+-- =====================================================================
+CREATE VIEW STATISTICHE_VENDITORE AS
+SELECT V.IdUtente, U.Username,
+       COUNT(O.IdOrdine)     AS NumeroVendite,
+       ROUND(AVG(R.Voto), 1) AS ValutazioneMedia
+FROM VENDITORE V
+JOIN UTENTE U          ON U.IdUtente = V.IdUtente
+LEFT JOIN ARTICOLO A   ON A.IdVenditore = V.IdUtente
+LEFT JOIN ORDINE O     ON O.IdArticolo = A.IdArticolo
+LEFT JOIN RECENSIONE R ON R.IdOrdine = O.IdOrdine
+GROUP BY V.IdUtente, U.Username;
 
 -- =====================================================================
 -- INTERROGAZIONI DI ESEMPIO (quelle che usa l'app)
@@ -513,13 +640,8 @@ ORDER BY A.Prezzo;
 -- 2) Scheda articolo: foto in ordine (entità debole FOTO_ARTICOLO)
 SELECT NumFoto, Url FROM FOTO_ARTICOLO WHERE IdArticolo = 1 ORDER BY NumFoto;
 
--- 3) Attributo DERIVATO: valutazione media di ogni venditore (calcolata dalle recensioni)
-SELECT U.Username, ROUND(AVG(R.Voto), 1) AS ValutazioneMedia, COUNT(*) AS NumRecensioni
-FROM RECENSIONE R
-JOIN ORDINE O   ON O.IdOrdine = R.IdOrdine
-JOIN ARTICOLO A ON A.IdOrdine = O.IdOrdine
-JOIN UTENTE U   ON U.IdUtente = A.IdVenditore
-GROUP BY U.IdUtente, U.Username;
+-- 3) Numero di vendite e valutazione media di ogni venditore (attributi derivati, dalla vista)
+SELECT Username, NumeroVendite, ValutazioneMedia FROM STATISTICHE_VENDITORE ORDER BY NumeroVendite DESC;
 
 -- 4) Offerte in attesa ricevute dalla venditrice giulia.m (IdUtente = 1)
 SELECT O.IdOfferta, A.Titolo, A.Prezzo, O.Importo, U.Username AS Acquirente
@@ -538,14 +660,15 @@ SELECT A.Titolo, COUNT(P.IdAcquirente) AS NumPreferiti
 FROM ARTICOLO A LEFT JOIN PREFERITO P ON P.IdArticolo = A.IdArticolo
 GROUP BY A.IdArticolo, A.Titolo ORDER BY NumPreferiti DESC LIMIT 5;
 
--- 7) Dettaglio completo di un ordine: articolo, pagamento, spedizione e recensione
-SELECT O.IdOrdine, O.Stato, A.Titolo, PG.Metodo, PG.Importo, S.Modalita, S.CodiceTracking, R.Voto
+-- 7) Dettaglio di un ordine: prezzo di listino, prezzo pagato (offerta accettata), importi e spedizione
+SELECT O.IdOrdine, O.Stato, A.Titolo, A.Prezzo AS PrezzoListino, O.PrezzoVendita, O.CostoProtezione,
+       S.Costo AS CostoSpedizione, O.Totale AS ImportoPagato, PG.Metodo, S.Modalita, S.CodiceTracking, R.Voto
 FROM ORDINE O
-JOIN ARTICOLO A    ON A.IdOrdine = O.IdOrdine
+JOIN ARTICOLO A    ON A.IdArticolo = O.IdArticolo
 JOIN PAGAMENTO PG  ON PG.IdOrdine = O.IdOrdine
-LEFT JOIN SPEDIZIONE S ON S.IdOrdine = O.IdOrdine
+JOIN SPEDIZIONE S  ON S.IdOrdine = O.IdOrdine
 LEFT JOIN RECENSIONE R ON R.IdOrdine = O.IdOrdine
-WHERE O.IdOrdine = 1;
+ORDER BY O.IdOrdine;
 
 -- 8) Follower di ogni utente (relazione ricorsiva SEGUE)
 SELECT U.Username, COUNT(S.IdFollower) AS Follower
@@ -561,3 +684,40 @@ WHERE M.IdConversazione = 1 ORDER BY M.DataOra;
 SELECT U.Username FROM UTENTE U
 JOIN VENDITORE V  ON V.IdUtente = U.IdUtente
 JOIN ACQUIRENTE Q ON Q.IdUtente = U.IdUtente;
+
+-- =====================================================================
+-- CONTROLLI DI COERENZA: ogni query deve restituire 0 righe
+-- =====================================================================
+-- a) Totale ≠ PrezzoVendita + CostoProtezione + costo spedizione
+SELECT O.IdOrdine FROM ORDINE O JOIN SPEDIZIONE S ON S.IdOrdine = O.IdOrdine
+WHERE O.Totale <> O.PrezzoVendita + O.CostoProtezione + S.Costo;
+-- b) ordini senza pagamento o senza spedizione (devono averli entrambi: cardinalità (1,1))
+SELECT O.IdOrdine FROM ORDINE O
+WHERE NOT EXISTS (SELECT * FROM PAGAMENTO P WHERE P.IdOrdine = O.IdOrdine)
+   OR NOT EXISTS (SELECT * FROM SPEDIZIONE S WHERE S.IdOrdine = O.IdOrdine);
+-- c) articoli comprati dal loro stesso venditore
+SELECT O.IdOrdine FROM ORDINE O JOIN ARTICOLO A ON A.IdArticolo = O.IdArticolo WHERE A.IdVenditore = O.IdAcquirente;
+-- d) stato dell'articolo incoerente con l'ordine ("venduto" se e solo se ha un ordine)
+SELECT A.IdArticolo FROM ARTICOLO A LEFT JOIN ORDINE O ON O.IdArticolo = A.IdArticolo
+WHERE (A.Stato = 'venduto') <> (O.IdOrdine IS NOT NULL);
+-- e) PrezzoVendita diverso da offerta accettata / prezzo di listino
+SELECT O.IdOrdine FROM ORDINE O JOIN ARTICOLO A ON A.IdArticolo = O.IdArticolo
+LEFT JOIN OFFERTA F ON F.IdArticolo = O.IdArticolo AND F.IdAcquirente = O.IdAcquirente AND F.Stato = 'accettata'
+WHERE O.PrezzoVendita <> COALESCE(F.Importo, A.Prezzo);
+-- f) recensioni di ordini non ancora consegnati
+SELECT R.IdRecensione FROM RECENSIONE R JOIN ORDINE O ON O.IdOrdine = R.IdOrdine WHERE O.Stato NOT IN ('consegnato','completato');
+-- g) conversazioni che non hanno esattamente 2 partecipanti
+SELECT C.IdConversazione FROM CONVERSAZIONE C LEFT JOIN PARTECIPA P ON P.IdConversazione = C.IdConversazione
+GROUP BY C.IdConversazione HAVING COUNT(P.IdUtente) <> 2;
+-- h) offerte con importo non minore del prezzo, o fatte sul proprio articolo
+SELECT F.IdOfferta FROM OFFERTA F JOIN ARTICOLO A ON A.IdArticolo = F.IdArticolo
+WHERE F.Importo >= A.Prezzo OR F.IdAcquirente = A.IdVenditore;
+-- i) più di un'offerta accettata sullo stesso articolo
+SELECT IdArticolo FROM OFFERTA WHERE Stato = 'accettata' GROUP BY IdArticolo HAVING COUNT(*) > 1;
+-- j) articoli senza foto o senza colore (cardinalità minima 1)
+SELECT A.IdArticolo FROM ARTICOLO A
+WHERE NOT EXISTS (SELECT * FROM FOTO_ARTICOLO F WHERE F.IdArticolo = A.IdArticolo)
+   OR NOT EXISTS (SELECT * FROM ARTICOLO_COLORE C WHERE C.IdArticolo = A.IdArticolo);
+-- k) generalizzazione totale: utenti che non sono né venditori né acquirenti
+SELECT U.IdUtente FROM UTENTE U
+WHERE U.IdUtente NOT IN (SELECT IdUtente FROM VENDITORE) AND U.IdUtente NOT IN (SELECT IdUtente FROM ACQUIRENTE);

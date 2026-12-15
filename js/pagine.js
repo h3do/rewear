@@ -247,12 +247,12 @@ function pArticolo(m) {
     if (e.submitter && e.submitter.value === 'annulla') return;
     const imp = parseFloat($('#imp').value);
     if (!(imp > 0 && imp < a.prezzo)) { e.preventDefault(); toast('L\'offerta deve essere più bassa del prezzo.'); return; }
-    const c = OP.faiOfferta(me, a.idArticolo, imp);
+    let c; try { c = OP.faiOfferta(me, a.idArticolo, imp); } catch (err) { e.preventDefault(); toast(err.message); return; }
     location.href = 'messaggi.html?c=' + c + '&inviata=1';
   });
   $$('[data-risp]').forEach(b => b.addEventListener('click', () => { OP.rispondiOfferta(b.dataset.risp, b.dataset.ok === '1'); location.reload(); }));
   const el = $('#elimina'); if (el) el.addEventListener('click', () => {
-    if (el.dataset.ok) { OP.eliminaArticolo(a.idArticolo); location.href = 'profilo.html'; }
+    if (el.dataset.ok) { try { OP.eliminaArticolo(a.idArticolo); location.href = 'profilo.html'; } catch (err) { toast(err.message); } }
     else { el.dataset.ok = 1; el.textContent = 'Conferma: elimina definitivamente'; el.classList.replace('ve', 'or'); }
   });
 }
@@ -393,7 +393,7 @@ function pPagamento(m) {
     e.preventDefault();
     const ind = $('#ind').value.trim();
     if (ind.length < 8) { const i = $('#ind'); if ($('#ind-box')) { $('#ind-box').remove(); i.hidden = false; } i.setAttribute('aria-invalid', 'true'); toast('Inserisci un indirizzo valido'); i.focus(); return; }
-    const idO = OP.creaOrdine(me, a.idArticolo, $('[name=mod]:checked').value, $('[name=met]:checked').value, ind);
+    let idO; try { idO = OP.creaOrdine(me, a.idArticolo, $('[name=mod]:checked').value, $('[name=met]:checked').value, ind); } catch (err) { toast(err.message); return; }
     location.href = 'ordine.html?id=' + idO + '&nuovo=1';
   });
 }
@@ -444,12 +444,12 @@ function pOrdine(m) {
   if (me != o.idAcquirente && me != idV) { m.innerHTML = `<div class="wrap">${vuoto('Puoi vedere solo i tuoi ordini (come acquirente o come venditore). Cambia utente in alto.')}</div>`; return; }
   const arts = Q.articoliOrdine(o.idOrdine), pag = Q.pagamentoDi(o.idOrdine), sp = Q.spedizioneDi(o.idOrdine), rec = Q.recensioneDi(o.idOrdine);
   const sonoAcq = me == o.idAcquirente;
-  // prezzo realmente pagato: quello dell'offerta accettata, se c'è, altrimenti il prezzo di listino (come in creaOrdine)
-  const prezzoPagato = a => { const off = Q.offertaAccettata(o.idAcquirente, a.idArticolo); return off ? off.importo : a.prezzo; };
+  // prezzo realmente pagato: è salvato nell'ordine (ORDINE.PrezzoVendita = offerta accettata oppure listino)
+  const prezzoPagato = () => o.prezzoVendita;
   const ordineStati = ['pagato', 'spedito', 'consegnato', 'completato'];
   const k = ordineStati.indexOf(o.stato);
   const passi = [
-    ['Pagato', `${dataIt(o.dataOra)} · ${pag ? pag.metodo + ' · ' + euro(pag.importo) : ''}`],
+    ['Pagato', `${dataIt(o.dataOra)} · ${pag ? pag.metodo + ' · ' + euro(o.totale) : ''}`],
     ['Spedito', `${esc(sp.corriere)} · ${esc(sp.modalita)} · tracking <b>${esc(sp.codiceTracking)}</b>`],
     ['Consegnato', sp.modalita === 'domicilio' ? 'Consegnato all\'indirizzo' : 'Ritirato al punto InPost'],
     ['Recensione', rec ? `<span class="voto">${stelle(rec.voto)}</span> ${esc(rec.testo || '')}` : 'L\'acquirente valuta il venditore'],
@@ -458,7 +458,7 @@ function pOrdine(m) {
   if (o.stato === 'pagato' && !sonoAcq) azione = `<button class="btn pr full" id="avanza">📦 Segna come spedito</button>`;
   else if (o.stato === 'pagato') azione = `<div class="avviso">In attesa che <b>${esc(Q.utente(idV).username)}</b> spedisca il pacco. <span class="small muted">(Demo: passa all'utente venditore in alto per spedirlo.)</span></div>`;
   else if (o.stato === 'spedito' && sonoAcq) azione = `<button class="btn pr full" id="avanza">✅ Ho ricevuto il pacco</button>`;
-  else if (o.stato === 'spedito') azione = `<div class="avviso">Pacco in viaggio. Quando l'acquirente conferma la consegna riceverai ${euro(arts.reduce((s, a) => s + prezzoPagato(a), 0))}.</div>`;
+  else if (o.stato === 'spedito') azione = `<div class="avviso">Pacco in viaggio. Quando l'acquirente conferma la consegna riceverai ${euro(o.prezzoVendita)}.</div>`;
   else if (o.stato === 'consegnato' && sonoAcq) azione = `<form id="f-rec" class="box"><h2 style="text-align:center">Com'è andata con ${esc(Q.utente(idV).username)}?</h2>
     <fieldset class="stelle" style="border:0"><legend class="sr">Voto</legend>${[1, 2, 3, 4, 5].map(n => `<label class="${n <= 5 ? 'on' : ''}" title="${n} stelle"><input type="radio" name="voto" value="${n}" ${n === 5 ? 'checked' : ''}>★</label>`).join('')}</fieldset>
     <div class="campo"><label for="rt">Recensione (facoltativa)</label><textarea id="rt" maxlength="500" placeholder="Racconta come è andata"></textarea></div><button class="btn pr full">Invia recensione</button></form>`;
@@ -471,7 +471,7 @@ function pOrdine(m) {
    <div class="box"><h2 style="margin-bottom:14px">Stato della spedizione</h2><div class="linea">
     ${passi.map((p, i) => `<div class="step ${i <= k ? '' : 'no'}"><i>${i <= k ? '✓' : ''}</i><div><b>${p[0]}</b><div class="muted small">${p[1]}</div></div></div>`).join('')}</div>
     ${azione}</div>
-   <div><div class="box riepilogo">${arts.map(a => `<div class="ord" style="border:0;padding:0"><img src="${esc(Q.copertina(a.idArticolo))}" alt=""><div><a href="articolo.html?id=${a.idArticolo}"><b>${esc(a.titolo)}</b></a><div class="muted small">${euro(prezzoPagato(a))} · venditore ${esc(Q.utente(a.idVenditore).username)}</div></div></div>`).join('')}
+   <div><div class="box riepilogo">${arts.map(a => `<div class="ord" style="border:0;padding:0"><img src="${esc(Q.copertina(a.idArticolo))}" alt=""><div><a href="articolo.html?id=${a.idArticolo}"><b>${esc(a.titolo)}</b></a><div class="muted small">${euro(prezzoPagato())}${o.prezzoVendita !== a.prezzo ? ` <s>${euro(a.prezzo)}</s> (offerta accettata)` : ''} · venditore ${esc(Q.utente(a.idVenditore).username)}</div></div></div>`).join('')}
      <div><span>Protezione acquisti</span><span>${euro(o.costoProtezione)}</span></div><div><span>Spedizione (${esc(sp.modalita)})</span><span>${euro(sp.costo)}</span></div>
      <div class="tot"><span>Totale pagato</span><span>${euro(o.totale)}</span></div>
      <p class="muted small" style="margin-top:8px">Acquirente: ${esc(Q.utente(o.idAcquirente).username)} · ${esc((Q.acquirente(o.idAcquirente) || {}).indirizzoSpedizione || '')}</p></div>
@@ -483,7 +483,7 @@ function pOrdine(m) {
   if (fr) {
     const st = $$('.stelle label', fr);
     fr.addEventListener('change', () => { const v = Number($('[name=voto]:checked', fr).value); st.forEach((l, i) => l.classList.toggle('on', i < v)); });
-    fr.addEventListener('submit', e => { e.preventDefault(); OP.lasciaRecensione(o.idOrdine, $('[name=voto]:checked', fr).value, $('#rt').value.trim()); location.href = 'ordine.html?id=' + o.idOrdine; });
+    fr.addEventListener('submit', e => { e.preventDefault(); try { OP.lasciaRecensione(o.idOrdine, $('[name=voto]:checked', fr).value, $('#rt').value.trim()); } catch (err) { toast(err.message); return; } location.href = 'ordine.html?id=' + o.idOrdine; });
   }
 }
 
@@ -505,7 +505,7 @@ function pProfilo(m) {
     <div class="muted">📍 ${esc(u.citta || 'Città non indicata')} · su ReWear dal ${dataIt(u.dataIscrizione)} · ${ruoli}</div>
     <div>${media ? `<span class="voto">${stelle(media)}</span> <b>${media.toFixed(1).replace('.', ',')}</b> <span class="muted small">(${recs.length} recensioni)</span>` : '<span class="muted small">Ancora nessuna recensione</span>'}</div>
     ${ven && ven.bio ? `<p style="margin-top:6px;max-width:65ch">${esc(ven.bio)}</p>` : ''}
-    <div class="numeri"><div><b>${inVendita}</b><span>in vendita</span></div><div><b>${ven ? ven.numeroVendite : 0}</b><span>vendite</span></div><div><b>${Q.follower(id)}</b><span>follower</span></div><div><b>${Q.seguiti(id)}</b><span>seguiti</span></div></div></div>
+    <div class="numeri"><div><b>${inVendita}</b><span>in vendita</span></div><div><b>${ven ? Q.numeroVendite(id) : 0}</b><span>vendite</span></div><div><b>${Q.follower(id)}</b><span>follower</span></div><div><b>${Q.seguiti(id)}</b><span>seguiti</span></div></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">${mio ? `<a class="btn pr" href="vendi.html">＋ Vendi un articolo</a><button class="btn se" id="vai-imp">Modifica profilo</button>`
       : `<button class="btn ${segue ? 'se' : 'pr'}" id="segui">${segue ? 'Segui già ✓' : '＋ Segui'}</button><button class="btn se" id="scrivi">${ic('chat')}Scrivi</button>`}</div></section>
    <div class="schede-tab" role="tablist">${tabs.map(([k, t]) => `<button role="tab" data-t="${k}">${t}</button>`).join('')}</div><div id="tab"></div></div>`;

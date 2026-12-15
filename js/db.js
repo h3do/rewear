@@ -3,7 +3,7 @@
    Al primo avvio le tabelle vengono lette dai file data/*.json, poi sono salvate nel
    localStorage del browser: così le modifiche restano anche dopo il ricaricamento. */
 
-const DB_KEY = 'rewear_db_v2';
+const DB_KEY = 'rewear_db_v3'; // v3: ORDINE ha idArticolo e prezzoVendita (INCLUDE 1:1)
 const UTENTE_KEY = 'rewear_utente';
 const TABELLE = ['utenti', 'venditori', 'acquirenti', 'categorie', 'taglie', 'marche', 'colori', 'articoli',
   'foto_articolo', 'articolo_colore', 'preferiti', 'segue', 'offerte', 'ordini', 'pagamenti', 'spedizioni',
@@ -81,17 +81,22 @@ const Q = {
   segue: (f, s) => db.segue.some(r => r.idFollower == f && r.idSeguito == s),
   follower: id => db.segue.filter(r => r.idSeguito == id).length,
   seguiti: id => db.segue.filter(r => r.idFollower == id).length,
-  articoliOrdine: idO => db.articoli.filter(a => a.idOrdine == idO),
+  /* INCLUDE è 1:1: l'ordine indica il suo unico articolo (ordini.idArticolo) */
+  articoloOrdine: idO => Q.articolo((Q.ordine(idO) || {}).idArticolo),
+  articoliOrdine: idO => [Q.articoloOrdine(idO)].filter(Boolean),
+  ordineDiArticolo: idA => db.ordini.find(o => o.idArticolo == idA),
   pagamentoDi: idO => db.pagamenti.find(p => p.idOrdine == idO),
   spedizioneDi: idO => db.spedizioni.find(s => s.idOrdine == idO),
   recensioneDi: idO => db.recensioni.find(r => r.idOrdine == idO),
-  venditoreOrdine: idO => (Q.articoliOrdine(idO)[0] || {}).idVenditore,
-  /* RECENSIONE è legata all'ORDINE: il venditore si ricava dagli articoli inclusi nell'ordine */
+  venditoreOrdine: idO => (Q.articoloOrdine(idO) || {}).idVenditore,
+  /* RECENSIONE è legata all'ORDINE: il venditore si ricava dall'articolo incluso nell'ordine */
   recensioniVenditore: idV => db.recensioni.filter(r => Q.venditoreOrdine(r.idOrdine) == idV),
   /* attributo DERIVATO: non è salvato, si calcola dalle recensioni */
   valutazioneMedia: idV => { const r = Q.recensioniVenditore(idV); return r.length ? r.reduce((s, x) => s + x.voto, 0) / r.length : null; },
   acquistiDi: idU => db.ordini.filter(o => o.idAcquirente == idU),
   venditeDi: idV => db.ordini.filter(o => Q.venditoreOrdine(o.idOrdine) == idV),
+  // numero di vendite: attributo DERIVATO, si conta dagli ordini (come la vista STATISTICHE_VENDITORE in SQL)
+  numeroVendite: idV => Q.venditeDi(idV).length,
   offerteArticolo: idA => db.offerte.filter(o => o.idArticolo == idA),
   offertaAccettata: (idU, idA) => db.offerte.find(o => o.idAcquirente == idU && o.idArticolo == idA && o.stato === 'accettata'),
   conversazioniDi: idU => db.partecipa.filter(p => p.idUtente == idU).map(p => p.idConversazione),
@@ -131,10 +136,12 @@ const OP = {
     fotoUrls.forEach((url, i) => db.foto_articolo.push({ idArticolo: Number(idA), numFoto: i + 1, url }));
     db.articolo_colore = db.articolo_colore.filter(r => r.idArticolo != idA);
     idColori.forEach(c => db.articolo_colore.push({ idArticolo: Number(idA), idColore: Number(c) }));
+    /* regola delle offerte: l'importo deve restare minore del prezzo */
+    db.offerte.forEach(o => { if (o.idArticolo == idA && o.stato === 'in attesa' && o.importo >= a.prezzo) o.stato = 'rifiutata'; });
     salva();
   },
   rendiAcquirente(idU) { if (!Q.acquirente(idU)) db.acquirenti.push({ idUtente: idU, indirizzoSpedizione: '' }); },
-  rendiVenditore(idU) { if (!Q.venditore(idU)) db.venditori.push({ idUtente: idU, bio: null, numeroVendite: 0 }); },
+  rendiVenditore(idU) { if (!Q.venditore(idU)) db.venditori.push({ idUtente: idU, bio: null }); },
 
   togglePreferito(idU, idA) {
     OP.rendiAcquirente(idU);
@@ -157,6 +164,8 @@ const OP = {
     return c;
   },
   inviaMessaggio(idC, idMittente, testo) {
+    /* il mittente deve partecipare alla conversazione (come la chiave esterna verso PARTECIPA in SQL) */
+    if (!db.partecipa.some(p => p.idConversazione == idC && p.idUtente == idMittente)) throw new Error('Non partecipi a questa conversazione');
     db.messaggi.push({ idMessaggio: nuovoId('messaggi', 'idMessaggio'), testo, dataOra: adesso(), letto: false, idConversazione: Number(idC), idMittente });
     salva();
   },
@@ -168,14 +177,18 @@ const OP = {
     db.articoli.push({ idArticolo: id, titolo: dati.titolo, descrizione: dati.descrizione || null, prezzo: arrot(dati.prezzo),
       condizioni: dati.condizioni, stato: 'disponibile', dataPubblicazione: oggi(), idVenditore: idU,
       idCategoria: Number(dati.idCategoria), idTaglia: dati.idTaglia ? Number(dati.idTaglia) : null,
-      idMarca: dati.idMarca ? Number(dati.idMarca) : null, idOrdine: null });
+      idMarca: dati.idMarca ? Number(dati.idMarca) : null });
     fotoUrls.forEach((url, i) => db.foto_articolo.push({ idArticolo: id, numFoto: i + 1, url }));
     idColori.forEach(c => db.articolo_colore.push({ idArticolo: id, idColore: Number(c) }));
     salva(); return id;
   },
   faiOfferta(idU, idA, importo) {
-    OP.rendiAcquirente(idU);
     const a = Q.articolo(idA);
+    /* stesse regole del trigger OFFERTA_controlli dello script SQL */
+    if (a.idVenditore == idU) throw new Error('Non puoi fare offerte sui tuoi articoli');
+    if (a.stato !== 'disponibile') throw new Error('Articolo non disponibile');
+    if (!(importo > 0 && importo < a.prezzo)) throw new Error('L\'offerta deve essere minore del prezzo');
+    OP.rendiAcquirente(idU);
     db.offerte.push({ idOfferta: nuovoId('offerte', 'idOfferta'), importo: arrot(importo), dataOra: adesso(), stato: 'in attesa', idAcquirente: idU, idArticolo: Number(idA) });
     const c = OP.apriConversazione(idU, a.idVenditore);
     OP.inviaMessaggio(c, idU, `Ho fatto un'offerta di ${euro(importo)} per "${a.titolo}".`);
@@ -183,27 +196,35 @@ const OP = {
   },
   rispondiOfferta(idOfferta, accetta) {
     const o = db.offerte.find(x => x.idOfferta == idOfferta);
-    o.stato = accetta ? 'accettata' : 'rifiutata';
     const a = Q.articolo(o.idArticolo);
-    if (accetta) a.stato = 'riservato';
+    if (o.stato !== 'in attesa' || (accetta && a.stato !== 'disponibile')) return;
+    o.stato = accetta ? 'accettata' : 'rifiutata';
+    if (accetta) {
+      a.stato = 'riservato';
+      /* una sola offerta accettata per articolo: le altre in attesa vengono rifiutate */
+      db.offerte.forEach(x => { if (x.idArticolo == o.idArticolo && x.idOfferta != o.idOfferta && x.stato === 'in attesa') x.stato = 'rifiutata'; });
+    }
     const c = OP.apriConversazione(a.idVenditore, o.idAcquirente);
     OP.inviaMessaggio(c, a.idVenditore, accetta
       ? `Ho accettato la tua offerta di ${euro(o.importo)}! L'articolo è riservato per te: puoi completare l'acquisto.`
       : `Mi dispiace, non posso accettare ${euro(o.importo)}.`);
   },
   creaOrdine(idU, idA, modalita, metodo, indirizzo) {
-    OP.rendiAcquirente(idU);
     const a = Q.articolo(idA);
     const off = Q.offertaAccettata(idU, idA);
-    const prezzo = off ? off.importo : a.prezzo;
+    /* stesse regole del trigger ORDINE_controlli: niente acquisti dei propri articoli, articolo acquistabile */
+    if (a.idVenditore == idU) throw new Error('Non puoi comprare i tuoi articoli');
+    if (a.stato === 'venduto' || (a.stato === 'riservato' && !off)) throw new Error('Articolo non acquistabile');
+    OP.rendiAcquirente(idU);
+    const prezzo = off ? off.importo : a.prezzo; // PrezzoVendita: offerta accettata oppure listino
     const prot = protezione(prezzo), sped = COSTO_SPEDIZIONE[modalita];
     const totale = arrot(prezzo + prot + sped);
     const idO = nuovoId('ordini', 'idOrdine'), quando = adesso();
-    db.ordini.push({ idOrdine: idO, dataOra: quando, totale, costoProtezione: prot, stato: 'pagato', idAcquirente: idU });
-    db.pagamenti.push({ idPagamento: nuovoId('pagamenti', 'idPagamento'), metodo, importo: totale, dataOra: quando, idOrdine: idO });
+    db.ordini.push({ idOrdine: idO, dataOra: quando, prezzoVendita: prezzo, costoProtezione: prot, totale, stato: 'pagato', idAcquirente: idU, idArticolo: Number(idA) });
+    db.pagamenti.push({ idPagamento: nuovoId('pagamenti', 'idPagamento'), metodo, dataOra: quando, idOrdine: idO }); // importo pagato = totale dell'ordine
     db.spedizioni.push({ idSpedizione: nuovoId('spedizioni', 'idSpedizione'), modalita, costo: sped,
       corriere: modalita === 'domicilio' ? 'BRT' : 'InPost', codiceTracking: 'RG' + String(Date.now()).slice(-9) + 'IT', idOrdine: idO });
-    a.stato = 'venduto'; a.idOrdine = idO;
+    a.stato = 'venduto';
     if (indirizzo) Q.acquirente(idU).indirizzoSpedizione = indirizzo;
     salva(); return idO;
   },
@@ -216,12 +237,13 @@ const OP = {
   },
   lasciaRecensione(idO, voto, testo) {
     const o = Q.ordine(idO);
+    if (o.stato !== 'consegnato' || Q.recensioneDi(idO)) throw new Error('Si può recensire solo un ordine consegnato, una volta');
     db.recensioni.push({ idRecensione: nuovoId('recensioni', 'idRecensione'), voto: Number(voto), testo: testo || null, data: oggi(), idOrdine: Number(idO) });
     o.stato = 'completato';
-    const v = Q.venditore(Q.venditoreOrdine(idO)); if (v) v.numeroVendite += 1;
     salva();
   },
   eliminaArticolo(idA) {
+    if (Q.ordineDiArticolo(idA)) throw new Error('Un articolo venduto non si può eliminare');
     db.articoli = db.articoli.filter(a => a.idArticolo != idA);
     db.foto_articolo = db.foto_articolo.filter(f => f.idArticolo != idA);
     db.articolo_colore = db.articolo_colore.filter(r => r.idArticolo != idA);

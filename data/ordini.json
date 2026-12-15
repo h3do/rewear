@@ -2,17 +2,31 @@
  {
   "idOrdine": 1,
   "dataOra": "2026-11-02 18:32",
-  "totale": 18.39,
+  "prezzoVendita": 14,
   "costoProtezione": 1.4,
+  "totale": 18.39,
   "stato": "completato",
-  "idAcquirente": 2
+  "idAcquirente": 2,
+  "idArticolo": 17
  },
  {
   "idOrdine": 2,
   "dataOra": "2026-11-05 09:10",
-  "totale": 26.79,
+  "prezzoVendita": 22,
   "costoProtezione": 1.8,
+  "totale": 26.79,
   "stato": "completato",
-  "idAcquirente": 3
+  "idAcquirente": 3,
+  "idArticolo": 18
+ },
+ {
+  "idOrdine": 3,
+  "dataOra": "2026-11-25 12:30",
+  "prezzoVendita": 8,
+  "costoProtezione": 1.1,
+  "totale": 13.59,
+  "stato": "spedito",
+  "idAcquirente": 1,
+  "idArticolo": 9
  }
 ]

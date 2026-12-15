@@ -14,5 +14,13 @@
   "stato": "rifiutata",
   "idAcquirente": 3,
   "idArticolo": 4
+ },
+ {
+  "idOfferta": 3,
+  "importo": 8,
+  "dataOra": "2026-11-25 10:00",
+  "stato": "accettata",
+  "idAcquirente": 1,
+  "idArticolo": 9
  }
 ]

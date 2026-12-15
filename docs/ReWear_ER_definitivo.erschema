@@ -1,7 +1,7 @@
 {
   "version": 1,
   "kind": "er-studio-schema",
-  "savedAt": "2026-12-02T18:21:33.204Z",
+  "savedAt": "2026-12-15T12:30:00.910Z",
   "diagram": {
     "meta": {
       "name": "ReWear_ER_definitivo",
@@ -28,20 +28,20 @@
             "role": "seguito"
           },
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(2,2)",
             "id": "participation-PARTECIPA-UTENTE-1",
             "relationshipId": "PARTECIPA"
           },
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(1,1)",
             "id": "participation-INVIA-UTENTE-1",
             "relationshipId": "INVIA"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 1125,
-        "y": 250,
+        "x": 1430,
+        "y": 428,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-UTENTE-1",
@@ -60,8 +60,8 @@
         "label": "IdUtente",
         "type": "attribute",
         "width": 150,
-        "x": 968,
-        "y": 242
+        "x": 1293,
+        "y": 323
       },
       {
         "height": 28,
@@ -72,8 +72,8 @@
         "label": "Username",
         "type": "attribute",
         "width": 150,
-        "x": 963,
-        "y": 166
+        "x": 1354,
+        "y": 303
       },
       {
         "height": 28,
@@ -84,8 +84,8 @@
         "label": "Email",
         "type": "attribute",
         "width": 150,
-        "x": 1083,
-        "y": 171
+        "x": 1425,
+        "y": 244
       },
       {
         "height": 28,
@@ -96,8 +96,8 @@
         "label": "Città",
         "type": "attribute",
         "width": 150,
-        "x": 1187,
-        "y": 132,
+        "x": 1496,
+        "y": 303,
         "cardinality": "(0,1)"
       },
       {
@@ -109,8 +109,8 @@
         "label": "DataIscrizione",
         "type": "attribute",
         "width": 150,
-        "x": 1237,
-        "y": 201
+        "x": 1557,
+        "y": 323
       },
       {
         "height": 64,
@@ -119,15 +119,15 @@
         "label": "VENDITORE",
         "relationshipParticipations": [
           {
-            "cardinality": "(1,N)",
+            "cardinality": "(1,1)",
             "id": "participation-PUBBLICA-VENDITORE-1",
             "relationshipId": "PUBBLICA"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 900,
-        "y": 640
+        "x": 1080,
+        "y": 728
       },
       {
         "height": 28,
@@ -138,21 +138,9 @@
         "label": "Bio",
         "type": "attribute",
         "width": 150,
-        "x": 816,
-        "y": 744,
+        "x": 885,
+        "y": 746,
         "cardinality": "(0,1)"
-      },
-      {
-        "height": 28,
-        "id": "NumeroVendite",
-        "isCompositeInternal": false,
-        "isIdentifier": false,
-        "isMultivalued": false,
-        "label": "NumeroVendite",
-        "type": "attribute",
-        "width": 150,
-        "x": 678,
-        "y": 695
       },
       {
         "height": 64,
@@ -166,20 +154,20 @@
             "relationshipId": "PREFERITO"
           },
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(1,1)",
             "id": "participation-FA-ACQUIRENTE-1",
             "relationshipId": "FA"
           },
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(1,1)",
             "id": "participation-EFFETTUA-ACQUIRENTE-1",
             "relationshipId": "EFFETTUA"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 1350,
-        "y": 640
+        "x": 1780,
+        "y": 728
       },
       {
         "height": 28,
@@ -190,8 +178,8 @@
         "label": "IndirizzoSpedizione",
         "type": "attribute",
         "width": 150,
-        "x": 1456,
-        "y": 587
+        "x": 1935,
+        "y": 654
       },
       {
         "height": 64,
@@ -200,7 +188,7 @@
         "label": "ARTICOLO",
         "relationshipParticipations": [
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(0,N)",
             "id": "participation-PUBBLICA-ARTICOLO-2",
             "relationshipId": "PUBBLICA"
           },
@@ -210,45 +198,45 @@
             "relationshipId": "PREFERITO"
           },
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(1,1)",
             "id": "participation-RIGUARDA-ARTICOLO-2",
             "relationshipId": "RIGUARDA"
           },
           {
-            "cardinality": "(0,1)",
+            "cardinality": "(1,1)",
             "id": "participation-INCLUDE-ARTICOLO-2",
             "relationshipId": "INCLUDE"
           },
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(0,N)",
             "id": "participation-APPARTIENE-ARTICOLO-1",
             "relationshipId": "APPARTIENE"
           },
           {
-            "cardinality": "(0,1)",
+            "cardinality": "(0,N)",
             "id": "participation-HA_TAGLIA-ARTICOLO-1",
             "relationshipId": "HA_TAGLIA"
           },
           {
-            "cardinality": "(0,1)",
+            "cardinality": "(0,N)",
             "id": "participation-DI_MARCA-ARTICOLO-1",
             "relationshipId": "DI_MARCA"
           },
           {
-            "cardinality": "(1,N)",
+            "cardinality": "(0,N)",
             "id": "participation-HA_COLORE-ARTICOLO-1",
             "relationshipId": "HA_COLORE"
           },
           {
-            "cardinality": "(1,N)",
+            "cardinality": "(1,1)",
             "id": "participation-HA_FOTO-ARTICOLO-1",
             "relationshipId": "HA_FOTO"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 1125,
-        "y": 1600,
+        "x": 1080,
+        "y": 1188,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-ARTICOLO-1",
@@ -267,8 +255,8 @@
         "label": "IdArticolo",
         "type": "attribute",
         "width": 150,
-        "x": 1445,
-        "y": 1670
+        "x": 805,
+        "y": 866
       },
       {
         "height": 28,
@@ -279,8 +267,8 @@
         "label": "Titolo",
         "type": "attribute",
         "width": 150,
-        "x": 1436,
-        "y": 1703
+        "x": 805,
+        "y": 906
       },
       {
         "height": 28,
@@ -291,8 +279,8 @@
         "label": "Descrizione",
         "type": "attribute",
         "width": 150,
-        "x": 1424,
-        "y": 1735,
+        "x": 805,
+        "y": 946,
         "cardinality": "(0,1)"
       },
       {
@@ -304,8 +292,8 @@
         "label": "Prezzo",
         "type": "attribute",
         "width": 150,
-        "x": 1407,
-        "y": 1766
+        "x": 805,
+        "y": 986
       },
       {
         "height": 28,
@@ -316,8 +304,8 @@
         "label": "Condizioni",
         "type": "attribute",
         "width": 150,
-        "x": 1387,
-        "y": 1794
+        "x": 805,
+        "y": 1026
       },
       {
         "height": 28,
@@ -328,8 +316,8 @@
         "label": "Stato",
         "type": "attribute",
         "width": 150,
-        "x": 1363,
-        "y": 1821
+        "x": 805,
+        "y": 1066
       },
       {
         "height": 28,
@@ -340,8 +328,8 @@
         "label": "DataPubblicazione",
         "type": "attribute",
         "width": 150,
-        "x": 1336,
-        "y": 1844
+        "x": 805,
+        "y": 1106
       },
       {
         "height": 64,
@@ -350,15 +338,15 @@
         "label": "FOTO_ARTICOLO",
         "relationshipParticipations": [
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(1,N)",
             "id": "participation-HA_FOTO-FOTO_ARTICOLO-2",
             "relationshipId": "HA_FOTO"
           }
         ],
         "type": "entity",
         "width": 170,
-        "x": 185,
-        "y": 1157,
+        "x": 305,
+        "y": 2088,
         "externalIdentifiers": [
           {
             "id": "externalIdentifier-designer-FOTO_ARTICOLO-1",
@@ -385,8 +373,8 @@
         "label": "NumFoto",
         "type": "attribute",
         "width": 150,
-        "x": 47,
-        "y": 1209
+        "x": 100,
+        "y": 2066
       },
       {
         "height": 28,
@@ -397,8 +385,8 @@
         "label": "Url",
         "type": "attribute",
         "width": 150,
-        "x": -16,
-        "y": 1126
+        "x": 100,
+        "y": 2146
       },
       {
         "height": 64,
@@ -407,27 +395,27 @@
         "label": "CATEGORIA",
         "relationshipParticipations": [
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(0,1)",
             "id": "participation-SOTTOCATEGORIA-CATEGORIA-1",
             "relationshipId": "SOTTOCATEGORIA",
             "role": "padre"
           },
           {
-            "cardinality": "(0,1)",
+            "cardinality": "(0,N)",
             "id": "participation-SOTTOCATEGORIA-CATEGORIA-2",
             "relationshipId": "SOTTOCATEGORIA",
             "role": "figlia"
           },
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(1,1)",
             "id": "participation-APPARTIENE-CATEGORIA-2",
             "relationshipId": "APPARTIENE"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 200,
-        "y": 1427,
+        "x": 320,
+        "y": 1188,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-CATEGORIA-1",
@@ -446,8 +434,8 @@
         "label": "IdCategoria",
         "type": "attribute",
         "width": 150,
-        "x": 141,
-        "y": 1351
+        "x": 100,
+        "y": 1186
       },
       {
         "height": 28,
@@ -458,8 +446,8 @@
         "label": "Nome",
         "type": "attribute",
         "width": 150,
-        "x": 272,
-        "y": 1311
+        "x": 100,
+        "y": 1226
       },
       {
         "height": 64,
@@ -468,15 +456,15 @@
         "label": "TAGLIA",
         "relationshipParticipations": [
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(0,1)",
             "id": "participation-HA_TAGLIA-TAGLIA-2",
             "relationshipId": "HA_TAGLIA"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 200,
-        "y": 1697,
+        "x": 320,
+        "y": 1428,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-TAGLIA-1",
@@ -495,8 +483,8 @@
         "label": "IdTaglia",
         "type": "attribute",
         "width": 150,
-        "x": 52,
-        "y": 1757
+        "x": 100,
+        "y": 1406
       },
       {
         "height": 28,
@@ -507,8 +495,8 @@
         "label": "Etichetta",
         "type": "attribute",
         "width": 150,
-        "x": -30,
-        "y": 1715
+        "x": 100,
+        "y": 1446
       },
       {
         "height": 28,
@@ -519,8 +507,8 @@
         "label": "Sistema",
         "type": "attribute",
         "width": 150,
-        "x": 52,
-        "y": 1673
+        "x": 100,
+        "y": 1486
       },
       {
         "height": 64,
@@ -529,15 +517,15 @@
         "label": "MARCA",
         "relationshipParticipations": [
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(0,1)",
             "id": "participation-DI_MARCA-MARCA-2",
             "relationshipId": "DI_MARCA"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 200,
-        "y": 1967,
+        "x": 320,
+        "y": 1648,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-MARCA-1",
@@ -556,8 +544,8 @@
         "label": "IdMarca",
         "type": "attribute",
         "width": 150,
-        "x": 47,
-        "y": 2019
+        "x": 100,
+        "y": 1646
       },
       {
         "height": 28,
@@ -568,8 +556,8 @@
         "label": "Nome",
         "type": "attribute",
         "width": 150,
-        "x": -16,
-        "y": 1936
+        "x": 100,
+        "y": 1686
       },
       {
         "height": 64,
@@ -578,15 +566,15 @@
         "label": "COLORE",
         "relationshipParticipations": [
           {
-            "cardinality": "(0,N)",
+            "cardinality": "(1,N)",
             "id": "participation-HA_COLORE-COLORE-2",
             "relationshipId": "HA_COLORE"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 200,
-        "y": 2237,
+        "x": 320,
+        "y": 1868,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-COLORE-1",
@@ -605,8 +593,8 @@
         "label": "IdColore",
         "type": "attribute",
         "width": 150,
-        "x": 52,
-        "y": 2297
+        "x": 100,
+        "y": 1846
       },
       {
         "height": 28,
@@ -617,8 +605,8 @@
         "label": "Nome",
         "type": "attribute",
         "width": 150,
-        "x": -30,
-        "y": 2255
+        "x": 100,
+        "y": 1886
       },
       {
         "height": 28,
@@ -629,8 +617,8 @@
         "label": "CodiceHex",
         "type": "attribute",
         "width": 150,
-        "x": 52,
-        "y": 2213
+        "x": 100,
+        "y": 1926
       },
       {
         "height": 64,
@@ -639,20 +627,20 @@
         "label": "OFFERTA",
         "relationshipParticipations": [
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(0,N)",
             "id": "participation-FA-OFFERTA-2",
             "relationshipId": "FA"
           },
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(0,N)",
             "id": "participation-RIGUARDA-OFFERTA-1",
             "relationshipId": "RIGUARDA"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 1800,
-        "y": 1110,
+        "x": 1780,
+        "y": 1188,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-OFFERTA-1",
@@ -671,8 +659,8 @@
         "label": "IdOfferta",
         "type": "attribute",
         "width": 150,
-        "x": 1924,
-        "y": 1071
+        "x": 1985,
+        "y": 1146
       },
       {
         "height": 28,
@@ -683,8 +671,8 @@
         "label": "Importo",
         "type": "attribute",
         "width": 150,
-        "x": 2020,
-        "y": 1132
+        "x": 1985,
+        "y": 1186
       },
       {
         "height": 28,
@@ -695,8 +683,8 @@
         "label": "DataOra",
         "type": "attribute",
         "width": 150,
-        "x": 1919,
-        "y": 1190
+        "x": 1985,
+        "y": 1226
       },
       {
         "height": 28,
@@ -707,7 +695,7 @@
         "label": "Stato",
         "type": "attribute",
         "width": 150,
-        "x": 1853,
+        "x": 1985,
         "y": 1266
       },
       {
@@ -717,12 +705,12 @@
         "label": "ORDINE",
         "relationshipParticipations": [
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(0,N)",
             "id": "participation-EFFETTUA-ORDINE-2",
             "relationshipId": "EFFETTUA"
           },
           {
-            "cardinality": "(1,N)",
+            "cardinality": "(0,1)",
             "id": "participation-INCLUDE-ORDINE-1",
             "relationshipId": "INCLUDE"
           },
@@ -732,20 +720,20 @@
             "relationshipId": "PAGATO_CON"
           },
           {
-            "cardinality": "(0,1)",
+            "cardinality": "(1,1)",
             "id": "participation-SPEDITO_CON-ORDINE-1",
             "relationshipId": "SPEDITO_CON"
           },
           {
-            "cardinality": "(0,1)",
+            "cardinality": "(1,1)",
             "id": "participation-RICEVE-ORDINE-1",
             "relationshipId": "RICEVE"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 2250,
-        "y": 1600,
+        "x": 2480,
+        "y": 1448,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-ORDINE-1",
@@ -764,8 +752,8 @@
         "label": "IdOrdine",
         "type": "attribute",
         "width": 150,
-        "x": 2093,
-        "y": 1592
+        "x": 2685,
+        "y": 1316
       },
       {
         "height": 28,
@@ -776,20 +764,20 @@
         "label": "DataOra",
         "type": "attribute",
         "width": 150,
-        "x": 2049,
-        "y": 1548
+        "x": 2685,
+        "y": 1350
       },
       {
         "height": 28,
-        "id": "Totale",
+        "id": "PrezzoVendita",
         "isCompositeInternal": false,
         "isIdentifier": false,
         "isMultivalued": false,
-        "label": "Totale",
+        "label": "PrezzoVendita",
         "type": "attribute",
         "width": 150,
-        "x": 2131,
-        "y": 1549
+        "x": 2685,
+        "y": 1384
       },
       {
         "height": 28,
@@ -800,8 +788,20 @@
         "label": "CostoProtezione",
         "type": "attribute",
         "width": 150,
-        "x": 2125,
-        "y": 1497
+        "x": 2685,
+        "y": 1418
+      },
+      {
+        "height": 28,
+        "id": "Totale",
+        "isCompositeInternal": false,
+        "isIdentifier": false,
+        "isMultivalued": false,
+        "label": "Totale",
+        "type": "attribute",
+        "width": 150,
+        "x": 2685,
+        "y": 1452
       },
       {
         "height": 28,
@@ -812,8 +812,8 @@
         "label": "Stato",
         "type": "attribute",
         "width": 150,
-        "x": 2196,
-        "y": 1523
+        "x": 2685,
+        "y": 1486
       },
       {
         "height": 64,
@@ -829,8 +829,8 @@
         ],
         "type": "entity",
         "width": 140,
-        "x": 3150,
-        "y": 1600,
+        "x": 2060,
+        "y": 1968,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-PAGAMENTO-1",
@@ -849,8 +849,8 @@
         "label": "IdPagamento",
         "type": "attribute",
         "width": 150,
-        "x": 3224,
-        "y": 1532
+        "x": 1965,
+        "y": 2086
       },
       {
         "height": 28,
@@ -861,20 +861,8 @@
         "label": "Metodo",
         "type": "attribute",
         "width": 150,
-        "x": 3356,
-        "y": 1569
-      },
-      {
-        "height": 28,
-        "id": "Importo_2",
-        "isCompositeInternal": false,
-        "isIdentifier": false,
-        "isMultivalued": false,
-        "label": "Importo",
-        "type": "attribute",
-        "width": 150,
-        "x": 3293,
-        "y": 1652
+        "x": 2055,
+        "y": 2142
       },
       {
         "height": 28,
@@ -885,8 +873,8 @@
         "label": "DataOra",
         "type": "attribute",
         "width": 150,
-        "x": 3258,
-        "y": 1741
+        "x": 2145,
+        "y": 2086
       },
       {
         "height": 64,
@@ -902,8 +890,8 @@
         ],
         "type": "entity",
         "width": 140,
-        "x": 2250,
-        "y": 2400,
+        "x": 2480,
+        "y": 1968,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-SPEDIZIONE-1",
@@ -922,8 +910,8 @@
         "label": "IdSpedizione",
         "type": "attribute",
         "width": 150,
-        "x": 2381,
-        "y": 2468
+        "x": 2325,
+        "y": 2086
       },
       {
         "height": 28,
@@ -934,8 +922,8 @@
         "label": "Modalità",
         "type": "attribute",
         "width": 150,
-        "x": 2358,
-        "y": 2541
+        "x": 2400,
+        "y": 2142
       },
       {
         "height": 28,
@@ -946,8 +934,8 @@
         "label": "Costo",
         "type": "attribute",
         "width": 150,
-        "x": 2245,
-        "y": 2518
+        "x": 2475,
+        "y": 2086
       },
       {
         "height": 28,
@@ -958,8 +946,8 @@
         "label": "Corriere",
         "type": "attribute",
         "width": 150,
-        "x": 2133,
-        "y": 2541
+        "x": 2550,
+        "y": 2142
       },
       {
         "height": 28,
@@ -970,8 +958,8 @@
         "label": "CodiceTracking",
         "type": "attribute",
         "width": 150,
-        "x": 2109,
-        "y": 2468
+        "x": 2625,
+        "y": 2086
       },
       {
         "height": 64,
@@ -980,15 +968,15 @@
         "label": "RECENSIONE",
         "relationshipParticipations": [
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(0,1)",
             "id": "participation-RICEVE-RECENSIONE-2",
             "relationshipId": "RICEVE"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 3150,
-        "y": 2400,
+        "x": 2920,
+        "y": 1968,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-RECENSIONE-1",
@@ -1007,8 +995,8 @@
         "label": "IdRecensione",
         "type": "attribute",
         "width": 150,
-        "x": 3303,
-        "y": 2418
+        "x": 2803,
+        "y": 2086
       },
       {
         "height": 28,
@@ -1019,8 +1007,8 @@
         "label": "Voto",
         "type": "attribute",
         "width": 150,
-        "x": 3325,
-        "y": 2503
+        "x": 2878,
+        "y": 2142
       },
       {
         "height": 28,
@@ -1031,8 +1019,8 @@
         "label": "Testo",
         "type": "attribute",
         "width": 150,
-        "x": 3190,
-        "y": 2514,
+        "x": 2953,
+        "y": 2086,
         "cardinality": "(0,1)"
       },
       {
@@ -1044,8 +1032,8 @@
         "label": "Data",
         "type": "attribute",
         "width": 150,
-        "x": 3068,
-        "y": 2552
+        "x": 3028,
+        "y": 2142
       },
       {
         "height": 64,
@@ -1054,20 +1042,20 @@
         "label": "CONVERSAZIONE",
         "relationshipParticipations": [
           {
-            "cardinality": "(2,2)",
+            "cardinality": "(0,N)",
             "id": "participation-PARTECIPA-CONVERSAZIONE-2",
             "relationshipId": "PARTECIPA"
           },
           {
-            "cardinality": "(1,N)",
+            "cardinality": "(1,1)",
             "id": "participation-CONTIENE-CONVERSAZIONE-1",
             "relationshipId": "CONTIENE"
           }
         ],
         "type": "entity",
         "width": 170,
-        "x": 200,
-        "y": 250,
+        "x": 2715,
+        "y": 428,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-CONVERSAZIONE-1",
@@ -1086,8 +1074,8 @@
         "label": "IdConversazione",
         "type": "attribute",
         "width": 150,
-        "x": 120,
-        "y": 186
+        "x": 2915,
+        "y": 426
       },
       {
         "height": 28,
@@ -1098,8 +1086,8 @@
         "label": "DataCreazione",
         "type": "attribute",
         "width": 150,
-        "x": 339,
-        "y": 151
+        "x": 2915,
+        "y": 466
       },
       {
         "height": 64,
@@ -1108,20 +1096,20 @@
         "label": "MESSAGGIO",
         "relationshipParticipations": [
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(0,N)",
             "id": "participation-CONTIENE-MESSAGGIO-2",
             "relationshipId": "CONTIENE"
           },
           {
-            "cardinality": "(1,1)",
+            "cardinality": "(0,N)",
             "id": "participation-INVIA-MESSAGGIO-2",
             "relationshipId": "INVIA"
           }
         ],
         "type": "entity",
         "width": 140,
-        "x": 215,
-        "y": 870,
+        "x": 2730,
+        "y": 108,
         "internalIdentifiers": [
           {
             "id": "internalIdentifier-ers-MESSAGGIO-1",
@@ -1140,8 +1128,8 @@
         "label": "IdMessaggio",
         "type": "attribute",
         "width": 150,
-        "x": 74,
-        "y": 938
+        "x": 2915,
+        "y": 66
       },
       {
         "height": 28,
@@ -1152,8 +1140,8 @@
         "label": "Testo",
         "type": "attribute",
         "width": 150,
-        "x": -13,
-        "y": 909
+        "x": 2915,
+        "y": 106
       },
       {
         "height": 28,
@@ -1164,8 +1152,8 @@
         "label": "DataOra",
         "type": "attribute",
         "width": 150,
-        "x": 57,
-        "y": 865
+        "x": 2915,
+        "y": 146
       },
       {
         "height": 28,
@@ -1176,8 +1164,8 @@
         "label": "Letto",
         "type": "attribute",
         "width": 150,
-        "x": 26,
-        "y": 806
+        "x": 2915,
+        "y": 186
       },
       {
         "height": 78,
@@ -1185,8 +1173,8 @@
         "label": "SEGUE",
         "type": "relationship",
         "width": 130,
-        "x": 1600,
-        "y": 243
+        "x": 885,
+        "y": 421
       },
       {
         "height": 28,
@@ -1197,8 +1185,8 @@
         "label": "DataInizio",
         "type": "attribute",
         "width": 150,
-        "x": 1726,
-        "y": 218
+        "x": 875,
+        "y": 316
       },
       {
         "height": 78,
@@ -1206,8 +1194,8 @@
         "label": "PUBBLICA",
         "type": "relationship",
         "width": 130,
-        "x": 905,
-        "y": 1000
+        "x": 1085,
+        "y": 941
       },
       {
         "height": 78,
@@ -1215,8 +1203,8 @@
         "label": "PREFERITO",
         "type": "relationship",
         "width": 140,
-        "x": 1350,
-        "y": 1000
+        "x": 1430,
+        "y": 941
       },
       {
         "height": 28,
@@ -1227,8 +1215,8 @@
         "label": "DataAggiunta",
         "type": "attribute",
         "width": 150,
-        "x": 1503,
-        "y": 1025
+        "x": 1575,
+        "y": 1046
       },
       {
         "height": 78,
@@ -1236,8 +1224,8 @@
         "label": "FA",
         "type": "relationship",
         "width": 130,
-        "x": 1580,
-        "y": 853
+        "x": 1785,
+        "y": 941
       },
       {
         "height": 78,
@@ -1245,8 +1233,8 @@
         "label": "RIGUARDA",
         "type": "relationship",
         "width": 130,
-        "x": 1520,
-        "y": 1353
+        "x": 1435,
+        "y": 1181
       },
       {
         "height": 78,
@@ -1254,8 +1242,8 @@
         "label": "EFFETTUA",
         "type": "relationship",
         "width": 130,
-        "x": 2245,
-        "y": 1100
+        "x": 2485,
+        "y": 721
       },
       {
         "height": 78,
@@ -1263,8 +1251,8 @@
         "label": "INCLUDE",
         "type": "relationship",
         "width": 130,
-        "x": 1700,
-        "y": 1593
+        "x": 1785,
+        "y": 1441
       },
       {
         "height": 78,
@@ -1272,8 +1260,8 @@
         "label": "PAGATO_CON",
         "type": "relationship",
         "width": 150,
-        "x": 2690,
-        "y": 1593
+        "x": 2055,
+        "y": 1721
       },
       {
         "height": 78,
@@ -1281,8 +1269,8 @@
         "label": "SPEDITO_CON",
         "type": "relationship",
         "width": 160,
-        "x": 2245,
-        "y": 2000
+        "x": 2470,
+        "y": 1721
       },
       {
         "height": 78,
@@ -1290,8 +1278,8 @@
         "label": "RICEVE",
         "type": "relationship",
         "width": 130,
-        "x": 2700,
-        "y": 2000
+        "x": 2925,
+        "y": 1721
       },
       {
         "height": 78,
@@ -1299,8 +1287,8 @@
         "label": "SOTTOCATEGORIA",
         "type": "relationship",
         "width": 180,
-        "x": -300,
-        "y": 1420
+        "x": 300,
+        "y": 941
       },
       {
         "height": 78,
@@ -1308,8 +1296,8 @@
         "label": "APPARTIENE",
         "type": "relationship",
         "width": 150,
-        "x": 640,
-        "y": 1420
+        "x": 705,
+        "y": 1181
       },
       {
         "height": 78,
@@ -1317,8 +1305,8 @@
         "label": "HA_TAGLIA",
         "type": "relationship",
         "width": 140,
-        "x": 650,
-        "y": 1690
+        "x": 710,
+        "y": 1421
       },
       {
         "height": 78,
@@ -1326,8 +1314,8 @@
         "label": "DI_MARCA",
         "type": "relationship",
         "width": 140,
-        "x": 650,
-        "y": 1960
+        "x": 710,
+        "y": 1641
       },
       {
         "height": 78,
@@ -1335,8 +1323,8 @@
         "label": "HA_COLORE",
         "type": "relationship",
         "width": 140,
-        "x": 650,
-        "y": 2230
+        "x": 710,
+        "y": 1861
       },
       {
         "height": 78,
@@ -1344,8 +1332,8 @@
         "label": "HA_FOTO",
         "type": "relationship",
         "width": 130,
-        "x": 650,
-        "y": 1150
+        "x": 715,
+        "y": 2081
       },
       {
         "height": 78,
@@ -1353,8 +1341,8 @@
         "label": "PARTECIPA",
         "type": "relationship",
         "width": 140,
-        "x": 650,
-        "y": 243
+        "x": 2080,
+        "y": 421
       },
       {
         "height": 78,
@@ -1362,8 +1350,8 @@
         "label": "CONTIENE",
         "type": "relationship",
         "width": 130,
-        "x": 215,
-        "y": 560
+        "x": 2735,
+        "y": 261
       },
       {
         "height": 78,
@@ -1371,8 +1359,8 @@
         "label": "INVIA",
         "type": "relationship",
         "width": 130,
-        "x": 650,
-        "y": 553
+        "x": 2085,
+        "y": 101
       }
     ],
     "edges": [
@@ -1421,14 +1409,6 @@
         "label": "",
         "lineStyle": "solid",
         "sourceId": "Bio",
-        "targetId": "VENDITORE",
-        "type": "attribute"
-      },
-      {
-        "id": "attribute-VENDITORE.NumeroVendite-VENDITORE-1",
-        "label": "",
-        "lineStyle": "solid",
-        "sourceId": "NumeroVendite",
         "targetId": "VENDITORE",
         "type": "attribute"
       },
@@ -1641,10 +1621,10 @@
         "type": "attribute"
       },
       {
-        "id": "attribute-ORDINE.Totale-ORDINE-1",
+        "id": "attribute-ORDINE.PrezzoVendita-ORDINE-1",
         "label": "",
         "lineStyle": "solid",
-        "sourceId": "Totale",
+        "sourceId": "PrezzoVendita",
         "targetId": "ORDINE",
         "type": "attribute"
       },
@@ -1653,6 +1633,14 @@
         "label": "",
         "lineStyle": "solid",
         "sourceId": "CostoProtezione",
+        "targetId": "ORDINE",
+        "type": "attribute"
+      },
+      {
+        "id": "attribute-ORDINE.Totale-ORDINE-1",
+        "label": "",
+        "lineStyle": "solid",
+        "sourceId": "Totale",
         "targetId": "ORDINE",
         "type": "attribute"
       },
@@ -1677,14 +1665,6 @@
         "label": "",
         "lineStyle": "solid",
         "sourceId": "Metodo",
-        "targetId": "PAGAMENTO",
-        "type": "attribute"
-      },
-      {
-        "id": "attribute-PAGAMENTO.Importo-PAGAMENTO-1",
-        "label": "",
-        "lineStyle": "solid",
-        "sourceId": "Importo_2",
         "targetId": "PAGAMENTO",
         "type": "attribute"
       },

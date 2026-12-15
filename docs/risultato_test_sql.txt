@@ -1,0 +1,116 @@
+ReWear – esito dei test SQL (15/12/2026 13:33)
+Server: 10.4.32-MariaDB
+
+=== 1) rewear.sql (struttura, dati, trigger, vista, query di esempio e di coerenza) ===
++------------+------------------------+--------+----------------+---------------+--------+
+| IdArticolo | Titolo                 | Prezzo | Sottocategoria | Gruppo        | Taglia |
++------------+------------------------+--------+----------------+---------------+--------+
+|         15 | Camicia bianca slim    |   7.00 | Camicie        | Abbigliamento | M      |
+|         10 | Cappellino con visiera |  12.00 | Cappelli       | Accessori     | NULL   |
+|          5 | Jeans 501 straight     |  15.00 | Jeans          | Abbigliamento | W32    |
++------------+------------------------+--------+----------------+---------------+--------+
++---------+-----------------------+
+| NumFoto | Url                   |
++---------+-----------------------+
+|       1 | img/articoli/a1_1.jpg |
+|       2 | img/articoli/a1_2.jpg |
++---------+-----------------------+
++--------------+---------------+------------------+
+| Username     | NumeroVendite | ValutazioneMedia |
++--------------+---------------+------------------+
+| giulia.m     |             2 |              4.5 |
+| luca_b       |             1 |             NULL |
+| sara.v       |             0 |             NULL |
+| anna.vintage |             0 |             NULL |
++--------------+---------------+------------------+
++-----------+----------------------------------+--------+---------+------------+
+| IdOfferta | Titolo                           | Prezzo | Importo | Acquirente |
++-----------+----------------------------------+--------+---------+------------+
+|         1 | Giacca di jeans vintage anni '90 |  25.00 |   20.00 | marco_99   |
++-----------+----------------------------------+--------+---------+------------+
++---------------------------+--------+--------------+
+| Titolo                    | Prezzo | DataAggiunta |
++---------------------------+--------+--------------+
+| Cuffie wireless           |  45.00 | 2026-11-30   |
+| Vestito midi a fiori      |  18.50 | 2026-11-24   |
+| Stivaletti in camoscio    |  45.00 | 2026-11-23   |
+| Sneakers in pelle bianche |  40.00 | 2026-11-22   |
++---------------------------+--------+--------------+
++-----------------------------+--------------+
+| Titolo                      | NumPreferiti |
++-----------------------------+--------------+
+| Cuffie wireless             |            2 |
+| Vestito midi a fiori        |            2 |
+| Sneakers in pelle bianche   |            1 |
+| Parka imbottito             |            1 |
+| Pianta con vaso in ceramica |            1 |
++-----------------------------+--------------+
++----------+------------+-------------------------+---------------+---------------+-----------------+-----------------+---------------+--------+-----------------+----------------+------+
+| IdOrdine | Stato      | Titolo                  | PrezzoListino | PrezzoVendita | CostoProtezione | CostoSpedizione | ImportoPagato | Metodo | Modalita        | CodiceTracking | Voto |
++----------+------------+-------------------------+---------------+---------------+-----------------+-----------------+---------------+--------+-----------------+----------------+------+
+|        1 | completato | Guanti in pelle         |         14.00 |         14.00 |            1.40 |            2.99 |         18.39 | carta  | punto di ritiro | IP4829301IT    |    5 |
+|        2 | completato | Kimono leggero          |         22.00 |         22.00 |            1.80 |            2.99 |         26.79 | paypal | punto di ritiro | IP4830552IT    |    4 |
+|        3 | spedito    | T-shirt basic in cotone |         10.00 |          8.00 |            1.10 |            4.49 |         13.59 | carta  | domicilio       | BRT0581734IT   | NULL |
++----------+------------+-------------------------+---------------+---------------+-----------------+-----------------+---------------+--------+-----------------+----------------+------+
++--------------+----------+
+| Username     | Follower |
++--------------+----------+
+| giulia.m     |        3 |
+| anna.vintage |        1 |
+| luca_b       |        0 |
+| sara.v       |        0 |
+| marco_99     |        0 |
++--------------+----------+
++---------------------+----------+-------------------------------------------------+-------+
+| DataOra             | Mittente | Testo                                           | Letto |
++---------------------+----------+-------------------------------------------------+-------+
+| 2026-11-23 18:10:00 | marco_99 | Ciao! La giacca di jeans è ancora disponibile?  |     1 |
+| 2026-11-23 18:14:00 | giulia.m | Ciao, sì! È in ottime condizioni 😊              |     1 |
+| 2026-11-23 18:20:00 | marco_99 | Ti ho fatto un'offerta di 20,00 €, va bene?     |     0 |
++---------------------+----------+-------------------------------------------------+-------+
++----------+
+| Username |
++----------+
+| giulia.m |
+| sara.v   |
++----------+
+codice di uscita: 0
+
+=== 2) test_vincoli.sql (ogni istruzione 1-15 DEVE dare errore; poi il flusso corretto deve riuscire) ===
+ERROR 1644 (45000) at line 10: Non puoi fare offerte sui tuoi articoli
+ERROR 1644 (45000) at line 12: L'offerta deve essere minore del prezzo
+ERROR 1644 (45000) at line 14: Articolo non disponibile
+ERROR 1644 (45000) at line 16: Non puoi comprare i tuoi articoli
+ERROR 1644 (45000) at line 18: Articolo non acquistabile
+ERROR 1644 (45000) at line 20: PrezzoVendita deve essere l'offerta accettata o il prezzo di listino
+ERROR 1644 (45000) at line 23: Totale ordine diverso da prezzo + protezione + spedizione
+ERROR 1644 (45000) at line 27: Si può recensire solo un ordine consegnato
+ERROR 1644 (45000) at line 29: Passaggio di stato dell'ordine non valido
+ERROR 1644 (45000) at line 31: Una conversazione ha esattamente due partecipanti
+ERROR 1452 (23000) at line 33: Cannot add or update a child row: a foreign key constraint fails (`rewear`.`messaggio`, CONSTRAINT `messaggio_ibfk_3` FOREIGN KEY (`IdConversazione`, `IdMittente`) REFERENCES `partecipa` (`IdConversazione`, `IdUtente`) ON DELETE CASCADE)
+ERROR 1644 (45000) at line 35: Si può rispondere solo a un'offerta in attesa
+ERROR 4025 (23000) at line 37: CONSTRAINT `recensione.Voto` failed for `rewear`.`recensione`
+ERROR 4025 (23000) at line 39: CONSTRAINT `CONSTRAINT_1` failed for `rewear`.`segue`
+ERROR 1062 (23000) at line 41: Duplicate entry '1-1' for key 'PRIMARY'
++-------------------------------+
+| StatoArticoloDopoAccettazione |
++-------------------------------+
+| riservato                     |
++-------------------------------+
++-------------------------+
+| StatoArticoloDopoOrdine |
++-------------------------+
+| venduto                 |
++-------------------------+
++----------+---------------+-----------------+--------+------------+
+| IdOrdine | PrezzoVendita | CostoProtezione | Totale | Stato      |
++----------+---------------+-----------------+--------+------------+
+|       10 |         20.00 |            1.70 |  24.69 | completato |
++----------+---------------+-----------------+--------+------------+
++----------+----------+---------------+------------------+
+| IdUtente | Username | NumeroVendite | ValutazioneMedia |
++----------+----------+---------------+------------------+
+|        1 | giulia.m |             3 |              4.7 |
++----------+----------+---------------+------------------+
+
+Errori attesi: 15. Errori ottenuti: (conta le righe che iniziano con ERROR qui sopra)

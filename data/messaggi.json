@@ -22,5 +22,21 @@
   "letto": false,
   "idConversazione": 1,
   "idMittente": 2
+ },
+ {
+  "idMessaggio": 4,
+  "testo": "Ho fatto un'offerta di 8,00 € per \"T-shirt basic in cotone\".",
+  "dataOra": "2026-11-25 10:00",
+  "letto": true,
+  "idConversazione": 2,
+  "idMittente": 1
+ },
+ {
+  "idMessaggio": 5,
+  "testo": "Ho accettato la tua offerta di 8,00 €! L'articolo è riservato per te: puoi completare l'acquisto.",
+  "dataOra": "2026-11-25 11:05",
+  "letto": true,
+  "idConversazione": 2,
+  "idMittente": 4
  }
 ]

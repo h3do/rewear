@@ -1,6 +1,6 @@
 # ReWear – Compra · Vendi · Ricicla la moda
 
-**ReWear** è un marketplace di abbigliamento e oggetti usati realizzato come **PWA** (app web installabile) per il progetto individuale di Informatica *«Progettare un database»*, classe 5G, tema **D: vendita dell'usato**.
+**ReWear** è un marketplace di abbigliamento e oggetti usati realizzato come **PWA** (app web installabile) per il progetto individuale di Informatica *«Progettare un database»*, classe 5G, tema **D: vendita dell'usato**. Autore: **Hedijan Valishta** (5G, a.s. 2026/27).
 
 🔗 **App online:** https://h3do.github.io/rewear/
 
@@ -27,9 +27,10 @@ Percorso consigliato: *marco_99* fa un'offerta sulla giacca di jeans → *giulia
 > Dati, utenti e pagamenti sono inventati: non inserire dati reali. Non servono password.
 
 ## Il database
-Diagramma E/R definitivo. File modificabili:
-- [`docs/ReWear_ER_definitivo.erschema`](docs/ReWear_ER_definitivo.erschema) per [buildER](https://signortynam.github.io/buildER/) (File › Importa schema .erschema); [`docs/ReWear_ER_definitivo.ers`](docs/ReWear_ER_definitivo.ers) è lo stesso schema scritto come codice ERS;
-- [`docs/ReWear_ER_definitivo.drawio`](docs/ReWear_ER_definitivo.drawio) per [diagrams.net](https://app.diagrams.net).
+Diagramma E/R definitivo ([PDF](docs/ReWear_ER_definitivo.pdf)). File modificabili:
+- [`docs/ReWear_ER_definitivo.drawio`](docs/ReWear_ER_definitivo.drawio) per [diagrams.net](https://app.diagrams.net) (File › Apri da › Dispositivo);
+- [`docs/ReWear_ER_definitivo.erschema`](docs/ReWear_ER_definitivo.erschema) per [buildER](https://signortynam.github.io/buildER/) (Importa/Esporta › Importa schema .erschema), con le cardinalità scritte come nel PDF;
+- [`docs/ReWear_ER_definitivo_convenzione_buildER.erschema`](docs/ReWear_ER_definitivo_convenzione_buildER.erschema): stesso schema con le cardinalità nella convenzione di buildER (partecipazione), da usare per «Traduci» → schema logico. Verifica fatta in buildER 7.6.1: [`docs/VERIFICA_buildER.txt`](docs/VERIFICA_buildER.txt).
 
 ![Diagramma E/R](docs/ReWear_ER_definitivo.png)
 
@@ -38,9 +39,30 @@ Diagramma E/R definitivo. File modificabili:
 - **Generalizzazione** UTENTE → VENDITORE, ACQUIRENTE (totale, sovrapposta)
 - **Entità debole** FOTO_ARTICOLO (chiave: IdArticolo + NumFoto)
 - **Relazione ricorsiva** SOTTOCATEGORIA: le categorie su 3 livelli stanno tutte nella tabella CATEGORIA
-- **Attributo derivato** ValutazioneMedia (calcolato dalle recensioni)
+- **Nessun dato ridondante**: numero di vendite e valutazione media del venditore sono attributi derivati, calcolati dalla vista `STATISTICHE_VENDITORE`; l'importo pagato è il Totale dell'ordine
+- **ORDINE** contiene un solo articolo (INCLUDE 1:1, `ORDINE.IdArticolo` NOT NULL UNIQUE) e salva il **PrezzoVendita** effettivo (listino oppure offerta accettata): Totale = PrezzoVendita + protezione (0,70 € + 5%) + spedizione
+- **Cardinalità** scritte con la convenzione usata in classe: vicino a un'entità, quante istanze di quell'entità sono legate a una istanza dell'altra (es. VENDITORE (1,1) — PUBBLICA — (0,N) ARTICOLO: ogni articolo ha un venditore; un venditore ha da 0 a N articoli)
+- Modello logico completo: [`docs/ReWear_Modello_Logico.pdf`](docs/ReWear_Modello_Logico.pdf)
 
-Script SQL (MySQL 8 / MariaDB) con tabelle, vincoli, gli stessi dati della demo e 10 interrogazioni: [`docs/rewear.sql`](docs/rewear.sql).
+Script SQL con tabelle, vincoli CHECK/UNIQUE, gli stessi dati della demo, **10 trigger** (offerte, stati dell'ordine, totale, recensione solo dopo la consegna, max 2 partecipanti per chat), la vista dei derivati, 10 interrogazioni e 11 query di controllo: [`docs/rewear.sql`](docs/rewear.sql). Prove dei vincoli: [`docs/test_vincoli.sql`](docs/test_vincoli.sql).
+
+## Test eseguiti (15/12/2026)
+| Test | Esito |
+|---|---|
+| `rewear.sql` su MariaDB 10.4.32 (XAMPP) | eseguito senza errori, le 11 query di controllo danno 0 righe |
+| `test_vincoli.sql` | 15 operazioni sbagliate su 15 rifiutate, acquisto corretto completato ([esito](docs/risultato_test_sql.txt)) |
+| controlli sui dati iniziali (`verifica_dati.js`) | 860/860 |
+| regole dell'app `js/db.js` (`test_logica_app.js`) | 38/38 ([esito](docs/risultato_test_app.txt)) |
+| prova a mano nel browser: offerta → accettazione → pagamento → spedizione → recensione, pubblicazione con foto, iscrizione | ok |
+| larghezze 320, 375, 768, 1024, 1440 px; uso offline con server spento | ok |
+
+Non provati: installazione su un telefono reale, SQL su MySQL 8.
+
+## Cosa è simulato
+- **pagamento**: si sceglie solo il metodo, nessun dato di carta;
+- **accesso** senza password (utenti di prova o iscrizione);
+- **dati nel browser** (localStorage): ogni browser ha la sua copia, non c'è un server;
+- **spedizione**: tracking inventato, stati cambiati con un pulsante.
 
 ## Come è fatta l'app
 | Percorso | Contenuto |
@@ -64,4 +86,4 @@ HTML, CSS e JavaScript senza librerie esterne. Foto degli articoli: da [Pexels](
 Se modifichi i file in `data/*.json`, esegui `node _strumenti/crea_dati_js.js` per aggiornare `data/dati.js`.
 
 ---
-Progetto individuale – Informatica, classe 5G, a.s. 2026/27.
+Progetto individuale – Informatica, classe 5G, a.s. 2026/27 – Hedijan Valishta.

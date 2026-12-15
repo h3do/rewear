@@ -14,5 +14,13 @@
   "corriere": "InPost",
   "codiceTracking": "IP4830552IT",
   "idOrdine": 2
+ },
+ {
+  "idSpedizione": 3,
+  "modalita": "domicilio",
+  "costo": 4.49,
+  "corriere": "BRT",
+  "codiceTracking": "BRT0581734IT",
+  "idOrdine": 3
  }
 ]
