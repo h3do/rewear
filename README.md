@@ -1,6 +1,6 @@
 # ReWear – Compra · Vendi · Ricicla la moda
 
-**ReWear** è un marketplace di abbigliamento e oggetti usati realizzato come **PWA** (app web installabile) per il progetto individuale di Informatica *«Progettare un database»*, classe 5G, tema **D: vendita dell'usato**. Autore: **Hedijan Valishta** (5G, a.s. 2026/27).
+**ReWear** è un marketplace di abbigliamento e oggetti usati realizzato come **PWA** (app web installabile) per il progetto individuale di Informatica *«Progettare un database»*, classe 5G, tema **D: vendita dell'usato**. Autore: **Valishta Hedijan**, 5G Informatica, a.s. 2026/2027, docente Prof. Buccino.
 
 🔗 **App online:** https://h3do.github.io/rewear/
 
@@ -46,7 +46,7 @@ Diagramma E/R definitivo ([PDF](docs/ReWear_ER_definitivo.pdf)). File modificabi
 
 Script SQL con tabelle, vincoli CHECK/UNIQUE, gli stessi dati della demo, **10 trigger** (offerte, stati dell'ordine, totale, recensione solo dopo la consegna, max 2 partecipanti per chat), la vista dei derivati, 10 interrogazioni e 11 query di controllo: [`docs/rewear.sql`](docs/rewear.sql). Prove dei vincoli: [`docs/test_vincoli.sql`](docs/test_vincoli.sql).
 
-## Test eseguiti (15/12/2026)
+## Test eseguiti (15 e 17/12/2026)
 | Test | Esito |
 |---|---|
 | `rewear.sql` su MariaDB 10.4.32 (XAMPP) | eseguito senza errori, le 11 query di controllo danno 0 righe |
@@ -55,6 +55,7 @@ Script SQL con tabelle, vincoli CHECK/UNIQUE, gli stessi dati della demo, **10 t
 | regole dell'app `js/db.js` (`test_logica_app.js`) | 38/38 ([esito](docs/risultato_test_app.txt)) |
 | prova a mano nel browser: offerta → accettazione → pagamento → spedizione → recensione, pubblicazione con foto, iscrizione | ok |
 | larghezze 320, 375, 768, 1024, 1440 px; uso offline con server spento | ok |
+| app online (17/12): stesso percorso completo con browser automatico, uso offline, requisiti di installazione della PWA | ok, nessun errore JavaScript |
 
 Non provati: installazione su un telefono reale, SQL su MySQL 8.
 
@@ -86,4 +87,4 @@ HTML, CSS e JavaScript senza librerie esterne. Foto degli articoli: da [Pexels](
 Se modifichi i file in `data/*.json`, esegui `node _strumenti/crea_dati_js.js` per aggiornare `data/dati.js`.
 
 ---
-Progetto individuale – Informatica, classe 5G, a.s. 2026/27 – Hedijan Valishta.
+Progetto individuale – Informatica, classe 5G Informatica, a.s. 2026/2027 – Valishta Hedijan – Prof. Buccino.

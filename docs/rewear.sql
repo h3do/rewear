@@ -1,8 +1,8 @@
 -- =====================================================================
 -- ReWear – Database del marketplace dell'usato (tema D)
--- AS 2026/27 · classe 5G · Hedijan Valishta
+-- Valishta Hedijan · 5G Informatica · a.s. 2026/2027 · Prof. Buccino
 -- Schema logico ricavato dal diagramma E/R definitivo + dati di esempio
--- Provato su MariaDB 10.4 (XAMPP / phpMyAdmin). Compatibile con MySQL 8.
+-- Provato su MariaDB 10.4 (XAMPP / phpMyAdmin).
 -- Uso: importa questo file in phpMyAdmin (scheda Importa), oppure:
 --      mysql -u root -p < rewear.sql
 -- =====================================================================
